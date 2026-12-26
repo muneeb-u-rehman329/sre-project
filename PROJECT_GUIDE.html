@@ -1294,6 +1294,11 @@ docker compose exec clickhouse clickhouse-client -u trialrun --password trialrun
 cd sre-project</code></pre>
     </div>
   </div>
+  <p><b>No host Python virtual environment is needed to run the full project with Docker.</b> Docker builds the Python backend and frontend images and installs their dependencies. Cloning only downloads the source; after cloning, start Docker and run the Compose command below. Node.js is only needed if you choose the local Vite frontend option.</p>
+  <p>A Python virtual environment is optional and only needed to install dependencies for running Python tests directly on your computer. For example, on Linux or macOS:</p>
+  <pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest</code></pre>
 
   <h3>Option A: run the whole project with Docker</h3>
   <p>From the project directory, build the images and start the services. The first run downloads images and dependencies, so it can take a few minutes. Compose automatically runs initialization and demo seeding in dependency order; you do not need to run the seed script by hand.</p>
