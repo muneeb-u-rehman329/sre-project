@@ -1,0 +1,12 @@
+<!-- Query settings for every TrialRun connection. -->
+<clickhouse>
+    <profiles>
+        <default>
+            <!-- FINAL deduplicates one partition at a time. Safe here: a duplicate (SDK retry)
+                 carries the same event_time, so it always lands in the same day partition. -->
+            <do_not_merge_across_partitions_select_final>1</do_not_merge_across_partitions_select_final>
+            <max_threads>4</max_threads>
+            <max_memory_usage>900000000</max_memory_usage>
+        </default>
+    </profiles>
+</clickhouse>

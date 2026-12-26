@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrialRun: project guide</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #fff; --ink: #0f172a; --ink2: #334155; --muted: #64748b; --line: #e2e8f0; --soft: #f1f5f9;
+    --navy: #0b1220; --blue: #2563eb; --blue-soft: #eff6ff;
+    --done: #15803d; --done-bg: #dcfce7; --part: #b45309; --part-bg: #fef3c7; --not: #b91c1c; --not-bg: #fee2e2;
+    --purple: #7e22ce;
+    --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, kbd, pre { font-family: var(--mono); font-size: 13px; }
+  code { background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  kbd { background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; }
+  pre { background: var(--navy); color: #e2e8f0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; line-height: 1.55; }
+  pre code { background: none; padding: 0; color: inherit; }
+  pre .c { color: #8193ad; }
+  p, ul, ol { max-width: 76ch; }
+  li { margin: 3px 0; }
+  h3 { font-size: 18px; margin: 30px 0 8px; letter-spacing: -.005em; }
+  h4 { font-size: 15px; margin: 18px 0 6px; }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--navy); color: #e2e8f0; }
+  .hero-in { max-width: 1320px; margin: 0 auto; padding: 40px 40px 34px 300px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #93c5fd; }
+  .hero h1 { color: #fff; font-size: 38px; line-height: 1.15; margin: 8px 0 10px; letter-spacing: -.02em; }
+  .hero p { color: #b6c2d6; font-size: 17px; margin: 0 0 22px; max-width: 64ch; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .hs { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 10px 14px; min-width: 150px; }
+  .hs b { display: block; font-size: 22px; color: #fff; font-variant-numeric: tabular-nums; }
+  .hs span { font-size: 12.5px; color: #a5b4c8; }
+  .hs.done b { color: #86efac; } .hs.part b { color: #fcd34d; } .hs.not b { color: #fca5a5; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-links a { color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 7px 12px; font-size: 14px; }
+  .hero-links a:hover { background: rgba(255,255,255,.08); text-decoration: none; }
+  .hero-links a small { color: #a5b4c8; margin-left: 4px; }
+
+  /* ---------- layout ---------- */
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
+  nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 26px 14px 30px 22px; }
+  nav.toc .t { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px 8px; }
+  nav.toc ol { list-style: none; padding: 0; margin: 0; }
+  nav.toc a { display: flex; gap: 8px; padding: 5px 8px; border-radius: 6px; color: var(--ink2); font-size: 14px; line-height: 1.35; }
+  nav.toc a .n { color: var(--muted); min-width: 18px; font-variant-numeric: tabular-nums; }
+  nav.toc a:hover { background: #e9edf3; text-decoration: none; }
+  nav.toc a.active { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+  nav.toc a.active .n { color: var(--blue); }
+  nav.toc ol ol { margin: 1px 0 4px 26px; }
+  nav.toc ol ol a { font-size: 13px; padding: 3px 8px; color: var(--muted); }
+  main { padding: 30px 40px 90px; min-width: 0; }
+  .doc { max-width: 980px; }
+
+  section.s { margin-top: 56px; }
+  section.s:first-child { margin-top: 0; }
+  .s-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .s-num { flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; transform: translateY(5px); }
+  .s-head h2 { font-size: 26px; margin: 0; letter-spacing: -.015em; line-height: 1.25; }
+  .lede { color: var(--ink2); font-size: 16.5px; margin: 6px 0 18px; }
+
+  /* ---------- components ---------- */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 14px 0; }
+  .cards .card { margin: 0; }
+  .card h4:first-child, .card h3:first-child { margin-top: 0; }
+  .callout { border-radius: 10px; padding: 12px 16px; margin: 14px 0; border: 1px solid; font-size: 15px; }
+  .callout.info { background: var(--blue-soft); border-color: #bfdbfe; }
+  .callout.warn { background: #fffbeb; border-color: #fde68a; }
+  .callout > :first-child { margin-top: 0; } .callout > :last-child { margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 12px 0 18px; font-size: 14.5px; }
+  th { text-align: left; font-weight: 600; font-size: 12px; letter-spacing: .02em; color: var(--muted); background: #f8fafc; border-bottom: 1px solid var(--line); padding: 9px 12px; }
+  thead th:first-child { border-top-left-radius: 10px; } thead th:last-child { border-top-right-radius: 10px; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--soft); vertical-align: top; }
+  tbody:last-child tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tw { overflow-x: auto; }
+  tr.sub th { background: #f1f5f9; color: var(--ink); font-size: 13px; letter-spacing: 0; border-top: 1px solid var(--line); }
+
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+  .b-blue { background: #dbeafe; color: #1d4ed8; } .b-green { background: var(--done-bg); color: var(--done); }
+  .b-red { background: var(--not-bg); color: var(--not); } .b-gray { background: var(--soft); color: #475569; }
+  .b-amber { background: var(--part-bg); color: var(--part); } .b-purple { background: #f3e8ff; color: var(--purple); }
+  .yes { color: var(--done); font-weight: 700; } .no { color: var(--not); font-weight: 700; }
+
+  .path { font-family: var(--mono); font-size: 12.5px; background: #eef2f7; color: #1e293b; padding: 1px 6px; border-radius: 5px; cursor: copy; white-space: nowrap; border: 1px solid transparent; }
+  .path:hover, .path:focus-visible { border-color: #cbd5e1; background: #e7ecf3; outline: none; }
+  .path.copied { background: var(--done-bg); color: var(--done); }
+  .fn { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .loc { display: flex; flex-direction: column; gap: 4px; }
+  .loc > div { line-height: 1.4; }
+
+  /* ---------- requirements ---------- */
+  .meter { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+  .meter span { display: block; height: 100%; }
+  .meter .m-done { background: #22c55e; } .meter .m-part { background: #f59e0b; } .meter .m-not { background: #ef4444; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--ink2); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+  .req-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 4px; }
+  .chips { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #fff; }
+  .chips button { border: 0; background: transparent; padding: 7px 13px; font: inherit; font-size: 13.5px; color: var(--ink2); cursor: pointer; }
+  .chips button + button { border-left: 1px solid var(--line); }
+  .chips button.on { background: var(--ink); color: #fff; }
+  .req-tools input { font: inherit; font-size: 14px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 9px; min-width: 260px; }
+  .req-tools .count { color: var(--muted); font-size: 13.5px; }
+  table.req td:nth-child(1) { width: 25%; }
+  table.req td:nth-child(2) { width: 96px; }
+  table.req td:nth-child(4) { width: 31%; }
+  table.req tr.group th { background: #f1f5f9; color: var(--ink); font-size: 13.5px; letter-spacing: 0; padding: 10px 12px; border-top: 1px solid var(--line); }
+  table.req tr.group th .gc { font-weight: 500; color: var(--muted); margin-left: 8px; }
+  .req-name { font-weight: 600; }
+  .req-src { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .st { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .st.done { background: var(--done-bg); color: var(--done); }
+  .st.part { background: var(--part-bg); color: var(--part); }
+  .st.not { background: var(--not-bg); color: var(--not); }
+  tr.hidden, tbody.hidden { display: none; }
+
+  /* ---------- dashboard pages ---------- */
+  .page-card { border-left: 4px solid var(--blue); }
+  .page-card h3 { margin: 0 0 6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .page-card h3 a { font-size: 13px; font-weight: 500; }
+  .label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 14px 0 2px; }
+  .envs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 12px 0; }
+  .env { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .env h4 { margin: 0 0 6px; }
+  .env p { margin: 4px 0; font-size: 14.5px; }
+
+  /* ---------- flow diagrams ---------- */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 6px; }
+  .flow .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px; text-align: center; display: flex; flex-direction: column; justify-content: center; max-width: 170px; }
+  .flow .box b { font-size: 14px; }
+  .flow .box small { color: var(--muted); line-height: 1.35; }
+  .flow .arrow { color: var(--muted); font-size: 18px; align-self: center; }
+  .flow-note { color: var(--muted); font-size: 13.5px; margin: 4px 0 16px; }
+
+  /* ---------- code map ---------- */
+  .tree { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; }
+  .tree .card { margin: 0; padding: 14px 16px; }
+  .tree h4 { margin: 0 0 2px; font-family: var(--mono); font-size: 14px; }
+  .tree .d { color: var(--muted); font-size: 13.5px; margin: 0 0 8px; }
+  .tree dl { margin: 0; display: grid; grid-template-columns: minmax(150px, max-content) 1fr; gap: 5px 12px; font-size: 13.5px; }
+  .tree dt { white-space: nowrap; }
+  .tree dd { margin: 0; color: var(--ink2); }
+
+  /* ---------- live panel ---------- */
+  #live { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 16px 18px; }
+  #live .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  #live .head strong { font-size: 16px; }
+  #live .status { color: var(--muted); font-size: 13px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 6px; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .tile { background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; }
+  .tile .k { font-size: 12px; color: var(--muted); }
+  .tile .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tile .h { font-size: 12px; color: var(--muted); }
+  #live table { margin-bottom: 0; }
+
+  dl.glossary { display: grid; grid-template-columns: 220px 1fr; gap: 7px 18px; margin: 10px 0; }
+  dl.glossary dt { font-weight: 600; }
+  dl.glossary dd { margin: 0; color: var(--ink2); }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+  footer { margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 980px) {
+    .hero-in { padding: 30px 20px; }
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; max-height: none; border-bottom: 1px solid var(--line); }
+    main { padding: 24px 18px 60px; }
+    dl.glossary { grid-template-columns: 1fr; } dl.glossary dd { margin-bottom: 8px; }
+    .tree { grid-template-columns: 1fr; }
+    table.req td:nth-child(1), table.req td:nth-child(4) { width: auto; }
+  }
+  @media print {
+    nav.toc, #now, .hero-links, .req-tools, .toast { display: none; }
+    .layout { display: block; } .hero-in { padding: 20px; }
+    body { background: #fff; } pre { white-space: pre-wrap; }
+    tr.hidden { display: table-row; } tbody.hidden { display: table-row-group; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">TrialRun · project guide</div>
+    <h1>Feature flags and experiments you can trust</h1>
+    <p>What this project is, what every screen shows and what you can do there, where the data comes from, which requirements are fulfilled, and where each part lives in the code.</p>
+    <div class="hero-stats">
+      <div class="hs"><b id="hs-total">61</b><span>requirements checked</span></div>
+      <div class="hs done"><b id="hs-done">52</b><span>done and verified</span></div>
+      <div class="hs part"><b id="hs-part">4</b><span>partly done</span></div>
+      <div class="hs not"><b id="hs-not">5</b><span>not built</span></div>
+    </div>
+    <div class="hero-links">
+      <a href="http://localhost:8080/" target="_blank" rel="noreferrer">Dashboard<small>admin@acme.test / trialrun</small></a>
+      <a href="http://localhost:8080/live" target="_blank" rel="noreferrer">Live data</a>
+      <a href="http://localhost:3001/" target="_blank" rel="noreferrer">Grafana</a>
+      <a href="http://localhost:8080/docs" target="_blank" rel="noreferrer">API docs</a>
+      <a href="http://localhost:9090/graph?g0.expr=sum%28rate%28trialrun_ingest_events_total%5B1m%5D%29%29&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">Prometheus</a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="toc" aria-label="Contents">
+  <div class="t">Contents</div>
+  <ol>
+    <li><a href="#now"><span class="n">·</span>Right now</a></li>
+    <li><a href="#what"><span class="n">1</span>What TrialRun is</a></li>
+    <li><a href="#requirements"><span class="n">2</span>Requirements checklist</a></li>
+    <li><a href="#data"><span class="n">3</span>The simulated data</a></li>
+    <li><a href="#dashboard"><span class="n">4</span>The dashboard</a>
+      <ol>
+        <li><a href="#environments">prod, staging, dev</a></li>
+        <li><a href="#p-experiments">Experiments</a></li>
+        <li><a href="#p-results">Results page</a></li>
+        <li><a href="#p-live">Live data</a></li>
+        <li><a href="#p-flags">Flags</a></li>
+        <li><a href="#p-layers">Layers</a></li>
+        <li><a href="#p-sims">Simulations</a></li>
+        <li><a href="#p-audit">Audit log</a></li>
+        <li><a href="#p-keys">API keys</a></li>
+        <li><a href="#roles">Who can do what</a></li>
+      </ol>
+    </li>
+    <li><a href="#experiments"><span class="n">5</span>The 10 experiments</a></li>
+    <li><a href="#flows"><span class="n">6</span>How data moves</a></li>
+    <li><a href="#tech"><span class="n">7</span>Technologies</a></li>
+    <li><a href="#code"><span class="n">8</span>Code map</a></li>
+    <li><a href="#tests"><span class="n">9</span>Tests and proofs</a></li>
+    <li><a href="#grafana"><span class="n">10</span>Grafana and Prometheus</a></li>
+    <li><a href="#raw"><span class="n">11</span>Raw data</a></li>
+    <li><a href="#tour"><span class="n">12</span>A 10-minute tour</a></li>
+    <li><a href="#setup"><span class="n">13</span>Run on a new computer</a></li>
+    <li><a href="#commands"><span class="n">14</span>Commands and settings</a></li>
+    <li><a href="#glossary"><span class="n">15</span>Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="doc">
+
+<!-- ================================================================== live -->
+<section class="s" id="now">
+  <div id="live" aria-live="polite">
+    <div class="head"><strong>Right now in prod</strong><span class="status" id="live-status">Loading…</span></div>
+    <div id="live-body"></div>
+  </div>
+</section>
+
+<!-- ================================================================== 1 -->
+<section class="s" id="what">
+  <div class="s-head"><span class="s-num">1</span><h2>What TrialRun is</h2></div>
+  <p class="lede">A platform that product teams use to switch features on gradually and to test them with controlled experiments. Its promise is <b>trustworthy numbers</b>: a result is shown only if the data passes health checks, and simulations prove that the statistics are honest.</p>
+  <div class="cards">
+    <div class="card">
+      <h4>Feature flags</h4>
+      <p>A flag is an on/off switch for a feature, like "show the new checkout page?". An app asks "is this flag on for user u-42?". Teams turn a feature on for 1% of users, then 10%, then everyone. A <b>kill switch</b> turns a broken feature off everywhere within a second.</p>
+    </div>
+    <div class="card">
+      <h4>Experiments (A/B tests)</h4>
+      <p>Users are split into <b>control</b> (old version) and <b>treatment</b> (new version). The app reports what users do. TrialRun answers: did the new version really change anything, or is the difference luck?</p>
+    </div>
+  </div>
+  <h3>Three ideas the design rests on</h3>
+  <ol>
+    <li><b>No stored assignments.</b> A user's variant is a pure function of <code>hash(salt + user_id)</code>. Every SDK and the server compute the same answer, so there is nothing to keep in sync.</li>
+    <li><b>The flag service never touches a database on the request path.</b> It holds the whole configuration in memory and receives changes by push.</li>
+    <li><b>Metrics are recomputed from an append-only event store</b> by a job that can be re-run with the same result. That is how duplicates and late events are handled exactly once.</li>
+  </ol>
+</section>
+
+<!-- ================================================================== 2 -->
+<section class="s" id="requirements">
+  <div class="s-head"><span class="s-num">2</span><h2>Requirements checklist</h2></div>
+  <p class="lede">Every requirement from your project brief, plus the details from the design document, with its status, the evidence, and where it is in the code.</p>
+  <div class="meter" aria-hidden="true"><span class="m-done" id="m-done" style="width:85.2%"></span><span class="m-part" id="m-part" style="width:6.6%"></span><span class="m-not" id="m-not" style="width:8.2%"></span></div>
+  <div class="legend">
+    <span><i style="background:#22c55e"></i><b>Done</b>: built and verified by a test or on the running system</span>
+    <span><i style="background:#f59e0b"></i><b>Partly</b>: built in a smaller form, explained in the row</span>
+    <span><i style="background:#ef4444"></i><b>Not built</b></span>
+  </div>
+  <div class="callout info"><b>Finding the code:</b> click any grey path such as <span class="path">stats/ttest.py</span> to copy it. Then in VS Code press <kbd>Ctrl</kbd>+<kbd>P</kbd>, paste, and press Enter. The name after a path is the function or class to look for (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> lists them in the open file).</div>
+
+  <div class="req-tools">
+    <div class="chips" role="group" aria-label="Filter by status">
+      <button class="on" data-filter="all">All</button><button data-filter="done">Done</button><button data-filter="part">Partly</button><button data-filter="not">Not built</button>
+    </div>
+    <input id="req-search" type="search" placeholder="Search, e.g. kill, CUPED, Kafka" aria-label="Search requirements">
+    <span class="count" id="req-count"></span>
+  </div>
+
+  <div class="tw">
+  <table class="req" id="req-table">
+    <thead><tr><th>Requirement</th><th>Status</th><th>How it is met</th><th>Where in the code</th></tr></thead>
+
+    <tbody>
+      <tr class="group"><th colspan="4">Functional requirements <span class="gc"></span></th></tr>
+      <tr data-status="done"><td><div class="req-name">Feature flags with targeting rules</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>Flags have a default value, on/off and a version. Rules combine conditions with AND (<code>all</code>) or OR (<code>any</code>), using equals, in-list, greater-than and percentage. The first matching rule wins. Example: <code>beta-banner</code>.</td>
+        <td class="loc"><div><span class="path">sdk/python/trialrun_sdk/evaluate.py</span> <span class="fn">match_condition, evaluate_flag</span></div><div><span class="path">sdk/javascript/src/evaluate.js</span> <span class="fn">evaluateFlag</span></div><div><span class="path">services/mgmt_api/service.py</span> <span class="fn">create_flag, update_flag</span></div><div><span class="path">frontend/src/flags/FlagDetail.jsx</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Kill switches</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>A kill sets "killed" in Redis and publishes at once, skipping the normal path; a new signed config follows. It hits every environment copy of the flag. Measured: 145 ms until the flag service answered "killed".</td>
+        <td class="loc"><div><span class="path">services/mgmt_api/service.py</span> <span class="fn">Domain.kill</span></div><div><span class="path">services/common/publisher.py</span> <span class="fn">Publisher.fast_kill</span></div><div><span class="path">services/flag_service/sync.py</span> <span class="fn">Syncer.handle</span></div><div><span class="path">tests/test_mgmt_api.py</span> <span class="fn">test_kill_switch_fast_path…</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">SDKs</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>Python and JavaScript SDKs:
+          <ul>
+            <li>verify the signed config;</li>
+            <li>evaluate flags locally;</li>
+            <li>receive changes by streaming (SSE), polling every 3 s as a fallback;</li>
+            <li>send events in batches.</li>
+          </ul>
+          The load generator uses the real Python SDK.</td>
+        <td class="loc"><div><span class="path">sdk/python/trialrun_sdk/client.py</span> <span class="fn">TrialRunClient</span></div><div><span class="path">sdk/javascript/src/client.js</span> <span class="fn">TrialRunClient</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Experiment definitions with variants and allocation</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>An experiment has 2 or more variants in basis points (they must total 10,000), a layer, a traffic %, metrics, guardrails and test settings. Status goes DRAFT → RUNNING → PAUSED / STOPPED → COMPLETED. Invalid input gets 422.</td>
+        <td class="loc"><div><span class="path">services/mgmt_api/schemas.py</span> <span class="fn">ExperimentIn</span></div><div><span class="path">services/mgmt_api/service.py</span> <span class="fn">create_experiment, transition</span></div><div><span class="path">frontend/src/experiments/NewExperiment.jsx</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Deterministic bucketing</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>Our own MurmurHash3 (32-bit) in both languages: <code>murmur3_32(salt + ":" + user_id) mod 10000</code>. The same user gets the same bucket, forever, in every SDK.</td>
+        <td class="loc"><div><span class="path">sdk/python/trialrun_sdk/murmur3.py</span></div><div><span class="path">sdk/javascript/src/murmur3.js</span></div><div><span class="path">sdk/python/trialrun_sdk/evaluate.py</span> <span class="fn">bucket</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Event ingestion</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td><code>POST /api/events</code> validates batches of up to 1,000, writes them to Kafka and answers 202. It does no database work, and answers 429 when the pipeline is full. Live: about 5,000 events/s, 0 rejected.</td>
+        <td class="loc"><div><span class="path">services/ingest_api/app.py</span> <span class="fn">EventIn, ingest</span></div><div><span class="path">services/common/broker.py</span> <span class="fn">KafkaProducer</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Metric definitions</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>Kinds CONVERSION, COUNT, SUM, MEAN and RATIO, plus an event name, a window and a direction (whether up or down is good). The demo has 8 metrics.</td>
+        <td class="loc"><div><span class="path">services/common/models.py</span> <span class="fn">Metric</span></div><div><span class="path">services/mgmt_api/service.py</span> <span class="fn">create_metric</span></div><div><span class="path">stats/engine.py</span> <span class="fn">analyze</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Statistical engine</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>Our own code (NumPy for arrays only): the tests, distributions, sequential testing, CUPED, corrections, SRM, Bayesian view and bandit. The "Hard core component" rows below give the details.</td>
+        <td class="loc"><div><span class="path">stats/</span> <span class="fn">engine.py → analyze</span></div><div><span class="path">services/stats_service/compute.py</span> <span class="fn">Computer.compute</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Guardrail metrics and auto-stop</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>A one-sided sequential check against <code>maxRelativeDrop</code>, only after <code>minSamples</code>.
+          <ul>
+            <li>ALERT notifies the owner.</li>
+            <li>AUTO_STOP stops the experiment, sets the treatment to 0% (propagated like a flag change) and audits the evidence.</li>
+          </ul>
+          Live: e-3 was stopped this way.</td>
+        <td class="loc"><div><span class="path">services/stats_service/compute.py</span> <span class="fn">compute, _auto_stop</span></div><div><span class="path">tests/test_stats_service.py</span> <span class="fn">test_slow_treatment_auto_stopped…</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Rollout schedules</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>Steps such as 1% → 10% → 50% → 100% at set times. The scheduler loop runs every 10 s, and each step is a signed, audited flag change. A gated step waits for healthy guardrails. Live: the dark-mode rollout finished.</td>
+        <td class="loc"><div><span class="path">services/mgmt_api/service.py</span> <span class="fn">create_rollout, apply_due_rollouts</span></div><div><span class="path">tests/test_mgmt_api.py</span> <span class="fn">test_rollout_schedule_steps_and_gate</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Audit</div><div class="req-src">Brief · functional</div></td><td><span class="st done">Done</span></td>
+        <td>Every change, including system actions, writes an audit row in the same transaction: actor, before and after, and the reason. The rows form a SHA-256 hash chain, which a verify endpoint checks.</td>
+        <td class="loc"><div><span class="path">services/common/audit.py</span> <span class="fn">record, verify_chain</span></div><div><span class="path">frontend/src/audit/AuditPage.jsx</span></div></td></tr>
+    </tbody>
+
+    <tbody>
+      <tr class="group"><th colspan="4">Architecture <span class="gc"></span></th></tr>
+      <tr data-status="done"><td><div class="req-name">Edge-cached flag evaluation service</div><div class="req-src">Brief · architecture</div></td><td><span class="st done">Done</span></td>
+        <td>The flag service holds every config in memory. nginx caches the signed config for 1 s per key. Verified: the first request says EXPIRED, the next says HIT, with an ETag.</td>
+        <td class="loc"><div><span class="path">services/flag_service/store.py</span> <span class="fn">ConfigStore</span></div><div><span class="path">services/flag_service/app.py</span> <span class="fn">evaluate, config, stream</span></div><div><span class="path">deploy/nginx/edge.conf</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Streaming pipeline</div><div class="req-src">Brief · architecture</div></td><td><span class="st done">Done</span></td>
+        <td>ingest-api → Kafka → consumer (batches of 10,000, commits after the insert) → ClickHouse. Lag is about 1 s at 5,000 events/s.</td>
+        <td class="loc"><div><span class="path">services/consumer/worker.py</span> <span class="fn">BatchWorker.run_once</span></div><div><span class="path">services/consumer/main.py</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Columnar store for metrics</div><div class="req-src">Brief · architecture</div></td><td><span class="st done">Done</span></td>
+        <td>The ClickHouse <code>events</code> table (ReplacingMergeTree), as in the design, plus three small live tables for the Live data page.</td>
+        <td class="loc"><div><span class="path">services/common/eventstore.py</span> <span class="fn">EVENTS_DDL, ClickHouseEventStore</span></div><div><span class="path">services/common/livedata.py</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Statistics service</div><div class="req-src">Brief · architecture</div></td><td><span class="st done">Done</span></td>
+        <td>A scheduler that computes every running experiment: SRM, metrics, guardrails, bandit and the decision. Results go to PostgreSQL. It also runs on request ("Compute now").</td>
+        <td class="loc"><div><span class="path">services/stats_service/main.py</span> <span class="fn">main, listen_for_requests</span></div><div><span class="path">services/stats_service/compute.py</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Kafka</div><div class="req-src">Brief · architecture</div></td><td><span class="st done">Done</span></td>
+        <td>Apache Kafka 3.9 in KRaft mode (no ZooKeeper). Topic <code>trialrun.events</code>, 6 partitions, kept for 1 day.</td>
+        <td class="loc"><div><span class="path">services/common/broker.py</span></div><div><span class="path">tools/init_stack.py</span> <span class="fn">ensure_kafka</span></div><div><span class="path">docker-compose.yml</span> <span class="fn">kafka</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Redis</div><div class="req-src">Brief · architecture</div></td><td><span class="st done">Done</span></td>
+        <td>Pub/sub channels carry config changes, kills, key changes and compute requests. Redis also stores bandit users' sticky variants.</td>
+        <td class="loc"><div><span class="path">services/common/bus.py</span></div><div><span class="path">services/common/publisher.py</span></div><div><span class="path">services/flag_service/app.py</span> <span class="fn">sticky</span></div></td></tr>
+    </tbody>
+
+    <tbody>
+      <tr class="group"><th colspan="4">Data model and API <span class="gc"></span></th></tr>
+      <tr data-status="done"><td><div class="req-name">Flag, Rule, Experiment, Variant, Assignment, Event, Metric, Result, Guardrail</div><div class="req-src">Brief · data model</div></td><td><span class="st done">Done</span></td>
+        <td>PostgreSQL tables for all except two:
+          <ul>
+            <li><b>Event</b> lives in ClickHouse.</li>
+            <li><b>Assignment</b> is the pure hash function, plus an <code>assignments</code> view over exposure events, plus an endpoint that shows both.</li>
+          </ul></td>
+        <td class="loc"><div><span class="path">services/common/models.py</span></div><div><span class="path">services/common/eventstore.py</span> <span class="fn">ASSIGNMENTS_VIEW_DDL</span></div><div><span class="path">services/mgmt_api/service.py</span> <span class="fn">assignment</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">GET /api/flags/{key}/evaluate</div><div class="req-src">Brief · API</div></td><td><span class="st done">Done</span></td>
+        <td>Returns <code>{flag, value, variant, reason, configVersion}</code>, as in the design example.</td>
+        <td class="loc"><div><span class="path">services/flag_service/app.py</span> <span class="fn">evaluate</span></div><div><span class="path">tests/test_flag_service.py</span> <span class="fn">test_evaluate_matches_design_doc_shape</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">POST /api/experiments</div><div class="req-src">Brief · API</div></td><td><span class="st done">Done</span></td>
+        <td>201 with the id, status and bucket range. 422 when allocations don't total 10,000 or the layer range is taken.</td>
+        <td class="loc"><div><span class="path">services/mgmt_api/app.py</span> <span class="fn">create_experiment</span></div><div><span class="path">services/mgmt_api/allocation.py</span> <span class="fn">find_range</span></div><div><span class="path">tests/test_mgmt_api.py</span> <span class="fn">test_design_doc_experiment_example</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">POST /api/events</div><div class="req-src">Brief · API</div></td><td><span class="st done">Done</span></td>
+        <td>Up to 1,000 events per batch. 202 <code>{"accepted": n}</code>, or 429 when the pipeline is full.</td>
+        <td class="loc"><div><span class="path">services/ingest_api/app.py</span> <span class="fn">ingest</span></div><div><span class="path">tests/test_ingest.py</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">GET /api/experiments/{id}/results</div><div class="req-src">Brief · API</div></td><td><span class="st done">Done</span></td>
+        <td>Latest results, health (SRM, guardrails, data quality) and the recommended decision, in the design's shape.</td>
+        <td class="loc"><div><span class="path">services/mgmt_api/results_view.py</span> <span class="fn">results_payload</span></div><div><span class="path">frontend/src/results/ResultsPage.jsx</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">POST /api/flags/{key}/kill</div><div class="req-src">Brief · API</div></td><td><span class="st done">Done</span></td>
+        <td>Takes a reason and returns the new config version. <code>/unkill</code> restores the flag.</td>
+        <td class="loc"><div><span class="path">services/mgmt_api/app.py</span> <span class="fn">kill, unkill</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Supporting endpoints</div><div class="req-src">Design · section 4</div></td><td><span class="st done">Done</span></td>
+        <td>Every supporting endpoint the design lists:
+          <ul>
+            <li>Flags: <code>POST /api/flags</code>, <code>PATCH /api/flags/{key}</code>, <code>GET /api/flags/{key}/config</code>.</li>
+            <li>Config stream: <code>GET /api/stream</code> (SSE).</li>
+            <li>Experiments: start, stop, pause, resume and <code>/health</code>.</li>
+            <li><code>POST /api/metrics</code>, <code>POST /api/rollouts</code>, <code>GET /api/audit?entity=</code>, <code>POST /api/simulations/aa</code>.</li>
+          </ul>
+          Plus extras: keys, layers, live data and assignment.</td>
+        <td class="loc"><div><span class="path">services/mgmt_api/app.py</span></div><div><span class="path">services/flag_service/app.py</span></div><div>All listed at <a href="http://localhost:8080/docs" target="_blank" rel="noreferrer">/docs</a></div></td></tr>
+    </tbody>
+
+    <tbody>
+      <tr class="group"><th colspan="4">Hard core component <span class="gc"></span></th></tr>
+      <tr data-status="done"><td><div class="req-name">Sample-ratio-mismatch detection</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>A chi-squared goodness-of-fit test compares unique exposed users with the configured split; it alarms at p &lt; 0.001. On an alarm:
+          <ul>
+            <li>results are hidden;</li>
+            <li>the owner is alerted;</li>
+            <li>a breakdown by platform, country and SDK version points at the cause.</li>
+          </ul>
+          Live: e-7 was detected, with SDK 2.3.1 first in the breakdown. On healthy runs the alarm fires about 0.1% of the time.</td>
+        <td class="loc"><div><span class="path">stats/srm.py</span> <span class="fn">srm_check, srm_breakdown</span></div><div><span class="path">tests/test_stats_engine.py</span> <span class="fn">test_srm_…</span></div><div><span class="path">tests/test_aa_simulations.py</span> <span class="fn">test_srm_false_alarm_rate…</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">t-test (our own)</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>Welch t-test (means), two-proportion z-test (conversions) and the delta method (ratios). Our t-distribution CDF uses the incomplete beta function and matches SciPy to 1e-8 on 10,000 random inputs.</td>
+        <td class="loc"><div><span class="path">stats/ttest.py</span> <span class="fn">welch_ttest, proportions_ztest, ratio_ztest</span></div><div><span class="path">stats/distributions.py</span> <span class="fn">betainc, t_sf</span></div><div><span class="path">tests/test_tests_vs_scipy.py</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Sequential testing with controlled type-I error</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>A mixture SPRT (mSPRT) with an always-valid p-value and a confidence sequence. τ² comes from the planned minimum effect. In A/A tests with daily peeking it stays at or under 5%.</td>
+        <td class="loc"><div><span class="path">stats/sequential.py</span> <span class="fn">msprt, sequential_result, tau2_from_mde</span></div><div><span class="path">tests/test_aa_simulations.py</span> <span class="fn">test_peeking_inflates…</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Variance reduction using pre-experiment data</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>CUPED, with θ estimated on pooled data and the mean filled in for users without history. 14 days of history were imported. Live: 37% less variance on clicks.</td>
+        <td class="loc"><div><span class="path">stats/cuped.py</span> <span class="fn">cuped</span></div><div><span class="path">tools/seed.py</span> <span class="fn">backfill_pre_period</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Multiple-testing correction</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>Holm-Bonferroni (the default) or Benjamini-Hochberg over secondary metrics, with adjusted p-values shown next to the raw ones. Both match the reference on 10,000 cases.</td>
+        <td class="loc"><div><span class="path">stats/multiple_testing.py</span> <span class="fn">holm, benjamini_hochberg</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Validated by simulated A/A tests</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>1,000 A/A experiments on normal, skewed-revenue and 5%-conversion data:
+          <ul>
+            <li>the false-positive count lands in the 36–64 range;</li>
+            <li>the p-value histogram is flat;</li>
+            <li>the QQ plot is on the diagonal.</li>
+          </ul>
+          They run on the Simulations page and in pytest. Running them through the full pipeline is a separate row below.</td>
+        <td class="loc"><div><span class="path">stats/simulation.py</span> <span class="fn">aa_fixed, aa_peeking</span></div><div><span class="path">tests/test_aa_simulations.py</span></div><div><span class="path">frontend/src/simulations/SimulationsPage.jsx</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Exactly-once metric computation with late events</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>
+          <ul>
+            <li>Duplicates are removed by <code>event_id</code>, keeping the earliest arrival (ReplacingMergeTree + FINAL).</li>
+            <li>The consumer is at-least-once: it commits after the insert.</li>
+            <li>Every run recomputes; nothing is incremented.</li>
+            <li>Events over the 48-hour late limit are excluded and counted under Data quality.</li>
+            <li>Final results are frozen at their data cutoff.</li>
+          </ul>
+          The test: 20% duplicates, shuffled order, 5% late events and a consumer crash give results identical to a clean delivery.</td>
+        <td class="loc"><div><span class="path">services/common/eventstore.py</span></div><div><span class="path">services/consumer/worker.py</span></div><div><span class="path">tests/test_exactly_once.py</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Consistent bucketing across SDKs</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>The Python SDK, the JavaScript SDK and the server match all 10,000 shared test vectors. MurmurHash also matches the reference C implementation (mmh3).</td>
+        <td class="loc"><div><span class="path">sdk/test_vectors.json</span></div><div><span class="path">tools/gen_test_vectors.py</span></div><div><span class="path">tests/test_bucketing.py</span></div><div><span class="path">sdk/javascript/test/vectors.test.js</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Mutually exclusive experiment layers</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>Each experiment owns a bucket range of its layer (hashed with the layer's salt), so two experiments in one layer never share a user. A Hypothesis property test proves it. Ramping up traffic keeps the users already in.</td>
+        <td class="loc"><div><span class="path">services/mgmt_api/allocation.py</span> <span class="fn">find_range, extend_range</span></div><div><span class="path">tests/test_bucketing.py</span> <span class="fn">test_experiments_in_one_layer…</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Flag-change propagation within 5 seconds</div><div class="req-src">Brief · hard core</div></td><td><span class="st done">Done</span></td>
+        <td>Signed config → Redis → flag services → SSE push to SDKs, with 3-second polling as a fallback. The test checks 50 SDKs: p99 under 5 s for a change and for a kill, and under 5 s with polling alone. Measured kill: 145 ms.</td>
+        <td class="loc"><div><span class="path">tests/test_propagation.py</span></div><div><span class="path">services/flag_service/sync.py</span></div><div><span class="path">services/common/publisher.py</span></div></td></tr>
+    </tbody>
+
+    <tbody>
+      <tr class="group"><th colspan="4">Security <span class="gc"></span></th></tr>
+      <tr data-status="done"><td><div class="req-name">Environment isolation</div><div class="req-src">Brief · security</div></td><td><span class="st done">Done</span></td>
+        <td>Every flag, experiment and key belongs to one environment. A staging key asking for prod gets 403, verified on the running system and in tests.</td>
+        <td class="loc"><div><span class="path">services/common/auth.py</span> <span class="fn">Principal.require_environment</span></div><div><span class="path">tests/test_mgmt_api.py</span> <span class="fn">test_environment_scoped_key…</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Team isolation (row-level security)</div><div class="req-src">Brief · security</div></td><td><span class="st done">Done</span></td>
+        <td>Each session sets <code>trialrun.org_id</code> and <code>team_id</code>, and PostgreSQL row-level security policies filter every table. The API's database role cannot bypass them.
+          <ul>
+            <li>Checked on real PostgreSQL: the payments team sees 0 growth flags, and cross-team inserts are blocked.</li>
+            <li>The automated tests run on SQLite, which has no row-level security, so they check the code's filter instead.</li>
+          </ul></td>
+        <td class="loc"><div><span class="path">services/common/schema.py</span> <span class="fn">security_statements</span></div><div><span class="path">services/common/db.py</span> <span class="fn">Database.session</span></div><div><span class="path">tests/test_mgmt_api.py</span> <span class="fn">test_team_isolation</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Signed flag configurations</div><div class="req-src">Brief · security</div></td><td><span class="st done">Done</span></td>
+        <td>Canonical JSON signed with Ed25519; the private key lives only with mgmt-api. The flag service and both SDKs reject unsigned, tampered or older configs. A shared fixture proves both languages verify identically.</td>
+        <td class="loc"><div><span class="path">services/common/signing.py</span> <span class="fn">ConfigSigner.envelope</span></div><div><span class="path">sdk/python/trialrun_sdk/signing.py</span> <span class="fn">verify_envelope</span></div><div><span class="path">sdk/javascript/src/verify.js</span></div><div><span class="path">sdk/signing_fixture.json</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Audit of every change</div><div class="req-src">Brief · security</div></td><td><span class="st done">Done</span></td>
+        <td>An append-only hash chain. The database roles have no UPDATE or DELETE rights on <code>audit_log</code>. Verify on the running system: 69 entries, chain ok. A test edits a row and the check catches it.</td>
+        <td class="loc"><div><span class="path">services/common/audit.py</span></div><div><span class="path">tests/test_mgmt_api.py</span> <span class="fn">test_audit_chain_verifies…</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Roles: viewer, editor, admin, prod approver</div><div class="req-src">Design · section 7</div></td><td><span class="st done">Done</span></td>
+        <td>Viewers read only. Editors change flags and experiments. Admins manage keys. Changing prod needs the prod-approver role. Editors may still use the kill switch, as an emergency.</td>
+        <td class="loc"><div><span class="path">services/common/auth.py</span> <span class="fn">Principal.require</span></div><div><span class="path">services/mgmt_api/service.py</span> <span class="fn">_check_prod_approval</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Client keys can only evaluate and send events</div><div class="req-src">Design · section 7</div></td><td><span class="st done">Done</span></td>
+        <td>A CLIENT key asking for the full config gets 403 (verified). SERVER keys read signed configs; MANAGEMENT keys use the API.</td>
+        <td class="loc"><div><span class="path">services/flag_service/app.py</span> <span class="fn">authenticate</span></div><div><span class="path">services/common/keycache.py</span></div></td></tr>
+    </tbody>
+
+    <tbody>
+      <tr class="group"><th colspan="4">Final demonstration <span class="gc"></span></th></tr>
+      <tr data-status="part"><td><div class="req-name">50,000 events per second</div><div class="req-src">Brief · demo</div></td><td><span class="st part">Partly</span></td>
+        <td>The pipeline is built for it: batches, 6 Kafka partitions, 10,000-row inserts. On this laptop it runs at <b>5,000 events/s with lag under 1 s</b> and no rejections. 50,000/s needs about 4 GB more free RAM than this laptop has; it is shared with the browser, VS Code and other apps. To try it: <code>LOADGEN_RATE=50000 LOADGEN_PROCS=4</code>.</td>
+        <td class="loc"><div><span class="path">loadgen/generator.py</span></div><div><span class="path">docker-compose.yml</span> <span class="fn">loadgen</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">10 concurrent experiments</div><div class="req-src">Brief · demo</div></td><td><span class="st done">Done</span></td>
+        <td>10 experiments with 2–3 variants across 4 layers, created and started by the seed tool.</td>
+        <td class="loc"><div><span class="path">tools/seed.py</span> <span class="fn">EXPERIMENTS</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Injected ratio mismatch detected</div><div class="req-src">Brief · demo</div></td><td><span class="st done">Done</span></td>
+        <td>The load generator drops treatment exposures of SDK 2.3.1 users in e-7. Detected with p = 0.0002, and the breakdown points at SDK 2.3.1 (p ≈ 10<sup>−20</sup>). The other 9 experiments stay healthy.</td>
+        <td class="loc"><div><span class="path">loadgen/generator.py</span> <span class="fn">SRM drop</span></div><div><span class="path">tests/test_stats_service.py</span> <span class="fn">test_injected_ratio_mismatch…</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">1,000 simulated A/A tests near the nominal 5%</div><div class="req-src">Brief · demo</div></td><td><span class="st done">Done</span></td>
+        <td>On the Simulations page (A/A card, "Run") and in pytest:
+          <ul>
+            <li>the fixed test with one look is near 5%;</li>
+            <li>the naive test with daily peeking is clearly above 5%;</li>
+            <li>the sequential test is at or below 5%.</li>
+          </ul></td>
+        <td class="loc"><div><span class="path">stats/simulation.py</span></div><div><span class="path">services/mgmt_api/app.py</span> <span class="fn">simulations</span></div></td></tr>
+    </tbody>
+
+    <tbody>
+      <tr class="group"><th colspan="4">Advanced requirements <span class="gc"></span></th></tr>
+      <tr data-status="done"><td><div class="req-name">Measured variance reduction</div><div class="req-src">Brief · advanced</div></td><td><span class="st done">Done</span></td>
+        <td>
+          <ul>
+            <li>A simulation at ρ = 0, 0.3, 0.5 and 0.8 matches the theory, 1 − ρ².</li>
+            <li>Every result stores the raw and adjusted variance. The results page shows the reduction and "≈ X% fewer users needed".</li>
+            <li>CUPED keeps the A/A false-positive rate.</li>
+          </ul></td>
+        <td class="loc"><div><span class="path">stats/simulation.py</span> <span class="fn">cuped_sweep, cuped_aa</span></div><div><span class="path">tests/test_stats_engine.py</span> <span class="fn">test_cuped_reduction_matches_theory</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Bayesian and frequentist results compared</div><div class="req-src">Brief · advanced</div></td><td><span class="st done">Done</span></td>
+        <td>
+          <ul>
+            <li>Both views appear side by side for each metric.</li>
+            <li>Bayesian: Beta-Binomial (100,000 draws) or a normal model, giving P(better), a credible interval and the expected loss.</li>
+            <li>A simulation measures how often the two agree on 1,000 experiments.</li>
+            <li>It also shows honestly that "stop when P(win) &gt; 95%" suffers from peeking too.</li>
+          </ul></td>
+        <td class="loc"><div><span class="path">stats/bayes.py</span> <span class="fn">beta_binomial, normal_means</span></div><div><span class="path">stats/simulation.py</span> <span class="fn">bayes_vs_frequentist</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Multi-armed bandit mode</div><div class="req-src">Brief · advanced</div></td><td><span class="st done">Done</span></td>
+        <td>
+          <ul>
+            <li>Thompson sampling: 10,000 draws per update, at least 5% per arm.</li>
+            <li>The new split is published as a config version.</li>
+            <li>Users keep their variant for <code>stickyHours</code> (stored in Redis).</li>
+            <li>p-values are hidden in bandit mode.</li>
+            <li>A simulation (5.0 / 5.5 / 6.5% over 100,000 users) beats a fixed split.</li>
+          </ul>
+          Live: e-9 moved most of its traffic to annual-first.</td>
+        <td class="loc"><div><span class="path">stats/bandit.py</span> <span class="fn">thompson_allocation, simulate</span></div><div><span class="path">services/stats_service/compute.py</span> <span class="fn">_bandit</span></div></td></tr>
+    </tbody>
+
+    <tbody>
+      <tr class="group"><th colspan="4">Design-document details (test plan, tooling, report) <span class="gc"></span></th></tr>
+      <tr data-status="part"><td><div class="req-name">A/A tests through the full pipeline</div><div class="req-src">Design · 6.5 step 2, demo step 4</div></td><td><span class="st part">Partly</span></td>
+        <td>The 1,000 A/A tests run the real statistics code on simulated data. Not yet built: sending them through bucketing → events → ClickHouse → the stats service. A smaller exactly-once test already runs that whole path.</td>
+        <td class="loc"><div><span class="path">stats/simulation.py</span></div></td></tr>
+      <tr data-status="part"><td><div class="req-name">Propagation test with 200 SDKs against the live stack</div><div class="req-src">Design · 5.2, demo step 5</div></td><td><span class="st part">Partly</span></td>
+        <td>pytest runs 50 SDKs: p99 under 5 s for a change and a kill, plus a polling-only test. Not built: <code>tools/propagation_test.py</code> with 200 SDKs and a Redis restart.</td>
+        <td class="loc"><div><span class="path">tests/test_propagation.py</span></div></td></tr>
+      <tr data-status="part"><td><div class="req-name">Inject a 3% exposure drop</div><div class="req-src">Design · demo step 3</div></td><td><span class="st part">Partly</span></td>
+        <td>The demo drops 10%, because at 5,000 events/s a 3% drop would take about an hour to detect. It is a setting: use <code>LOADGEN_SRM_DROP=0.03</code> at 50,000/s.</td>
+        <td class="loc"><div><span class="path">docker-compose.yml</span> <span class="fn">LOADGEN_SRM_DROP</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Results every 5 minutes</div><div class="req-src">Design · section 2</div></td><td><span class="st done">Done</span></td>
+        <td>The default is 300 s. The demo sets 60 s so it moves faster (<code>TRIALRUN_COMPUTE_INTERVAL_S</code>).</td>
+        <td class="loc"><div><span class="path">services/common/settings.py</span> <span class="fn">compute_interval_s</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Consumer inserts batches of up to 10,000</div><div class="req-src">Design · section 2</div></td><td><span class="st done">Done</span></td>
+        <td>The consumer reads up to 10,000 messages or waits 1 s, inserts them, then commits.</td>
+        <td class="loc"><div><span class="path">services/consumer/worker.py</span></div></td></tr>
+      <tr data-status="not"><td><div class="req-name">Stats read materialised daily per-user sums</div><div class="req-src">Design · scaling notes</div></td><td><span class="st not">Not built</span></td>
+        <td>The stats service groups raw events per user on every run. That is fast enough at this volume, but weeks of data at 50,000/s would need the pre-summed table.</td>
+        <td class="loc"><div><span class="path">services/common/eventstore.py</span> <span class="fn">user_rows</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">SciPy only as a cross-check</div><div class="req-src">Design · section 6</div></td><td><span class="st done">Done</span></td>
+        <td>Product code uses NumPy only; SciPy and statsmodels appear only in tests.</td>
+        <td class="loc"><div><span class="path">requirements.txt</span> vs <span class="path">requirements-dev.txt</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Property tests (Hypothesis)</div><div class="req-src">Design · test plan</div></td><td><span class="st done">Done</span></td>
+        <td>Layer exclusivity, uniform buckets and ramping are tested on random inputs.</td>
+        <td class="loc"><div><span class="path">tests/test_bucketing.py</span></div></td></tr>
+      <tr data-status="not"><td><div class="req-name">Locust load test</div><div class="req-src">Design · tech stack</div></td><td><span class="st not">Not built</span></td>
+        <td>Our own load generator (<code>loadgen</code>) produces the load instead.</td>
+        <td class="loc"><div>—</div></td></tr>
+      <tr data-status="done"><td><div class="req-name">Prometheus and Grafana</div><div class="req-src">Design · tech stack</div></td><td><span class="st done">Done</span></td>
+        <td>Every service exposes <code>/metrics</code>. A pre-built Grafana dashboard shows ingest rate, Kafka lag, ClickHouse inserts, propagation and SRM.</td>
+        <td class="loc"><div><span class="path">deploy/prometheus/prometheus.yml</span></div><div><span class="path">tools/gen_grafana_dashboard.py</span></div></td></tr>
+      <tr data-status="done"><td><div class="req-name">One command starts everything</div><div class="req-src">Design · tech stack</div></td><td><span class="st done">Done</span></td>
+        <td><code>docker compose up -d --build</code> starts 16 containers; init and seed set everything up.</td>
+        <td class="loc"><div><span class="path">docker-compose.yml</span></div><div><span class="path">tools/init_stack.py</span></div></td></tr>
+      <tr data-status="not"><td><div class="req-name">A scripted run of the demo steps</div><div class="req-src">Design · section 9</div></td><td><span class="st not">Not built</span></td>
+        <td>Each step works by hand (see the tour in section 12), but no single script runs them in order.</td>
+        <td class="loc"><div>—</div></td></tr>
+      <tr data-status="not"><td><div class="req-name">tools/check_results.py</div><div class="req-src">Design · folder structure</div></td><td><span class="st not">Not built</span></td>
+        <td>Results are checked by the pytest suite and on the dashboard instead.</td>
+        <td class="loc"><div>—</div></td></tr>
+      <tr data-status="not"><td><div class="req-name">docs/: architecture, ADRs, simulation report, runbook</div><div class="req-src">Design · folder structure</div></td><td><span class="st not">Not built</span></td>
+        <td>This guide covers part of it: the architecture, how to run the system and what each part does. There are no separate ADR or simulation-report files yet.</td>
+        <td class="loc"><div><span class="path">PROJECT_GUIDE.html</span></div></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================================================================== 3 -->
+<section class="s" id="data">
+  <div class="s-head"><span class="s-num">3</span><h2>The simulated company and its data</h2></div>
+  <p class="lede">Nothing you see comes from real people. <code>seed</code> (runs once) and <code>loadgen</code> (runs all the time) build a fake world so the platform has something to measure.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h4>The company</h4>
+      <p>"acme", with two teams. <b>growth</b> owns 12 flags and 10 experiments. <b>payments</b> owns one flag. Each team sees only its own data.</p>
+    </div>
+    <div class="card">
+      <h4>The 100,000 users</h4>
+      <p>They are not stored in a list but generated from a formula: user <i>n</i> is <code>u-n</code>, and their traits are computed from the id, so u-42 is always the same person. They exist in the data through their events.</p>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>Trait</th><th>Values</th></tr></thead>
+    <tbody>
+      <tr><td>platform</td><td>web 50%, iOS 30%, Android 20%</td></tr>
+      <tr><td>country</td><td>US 40%, PK 30%, DE 30%</td></tr>
+      <tr><td>SDK version</td><td>2.4.0 (60%) or 2.3.1 (40%)</td></tr>
+      <tr><td>engagement</td><td>hidden: some users click and buy much more than others</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The 5,000 events per second</h3>
+  <p>About 700 times a second, the load generator picks a random user and simulates one visit:</p>
+  <ol>
+    <li>It asks the real Python SDK which variant the user gets in each experiment, then sends an <b>exposure</b> event, for example "u-42 saw treatment of checkout-v2".</li>
+    <li>It sends <b>metric</b> events for what the user did on that visit.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Event</th><th>Meaning</th><th class="num">Per second</th></tr></thead>
+    <tbody>
+      <tr><td><code>session</code></td><td>a visit started (one per visit)</td><td class="num">≈ 706</td></tr>
+      <tr><td><code>page_load</code></td><td>page load time; the value is milliseconds</td><td class="num">≈ 706</td></tr>
+      <tr><td><code>click</code></td><td>clicked something</td><td class="num">≈ 1,277</td></tr>
+      <tr><td><code>search</code></td><td>ran a search</td><td class="num">≈ 677</td></tr>
+      <tr><td><code>signup</code></td><td>created an account</td><td class="num">≈ 46</td></tr>
+      <tr><td><code>purchase</code></td><td>bought something; the value is the amount</td><td class="num">≈ 38</td></tr>
+      <tr><td><code>error</code></td><td>hit an error</td><td class="num">≈ 7</td></tr>
+      <tr><td><i>exposures</i></td><td>which variant the user saw, one per experiment they are in</td><td class="num">≈ 1,545</td></tr>
+      <tr><td colspan="2"><b>Total</b></td><td class="num"><b>≈ 5,000</b></td></tr>
+    </tbody>
+  </table>
+
+  <h3>History, known truth and misbehaviour on purpose</h3>
+  <ul>
+    <li><b>14 days of history:</b> 3.4 million events from before the experiments started, which CUPED uses to remove noise.</li>
+    <li><b>Known truth:</b> the simulation has built-in effects (<a href="#experiments">section 5</a>). That is how we check the platform finds real effects and invents none.</li>
+    <li><b>Duplicates:</b> 1% of batches are sent twice, like a retrying app. Each event must still be counted once.</li>
+    <li><b>Late events:</b> 0.1% of events arrive 50 hours late. They are excluded from results and counted under "Data quality".</li>
+    <li><b>A broken SDK:</b> in e-7, 10% of the treatment users on SDK 2.3.1 lose their exposure events. The platform must notice that the split is no longer 50/50 (the SRM demo).</li>
+  </ul>
+
+  <h3>Where each kind of data lives</h3>
+  <table>
+    <thead><tr><th>Store</th><th>What is in it</th></tr></thead>
+    <tbody>
+      <tr><td><b>ClickHouse</b> · <code>events</code></td><td>Every event: id, user, type, name, variant, value, when it happened, when it arrived, platform, country and SDK version. It grows by about 18 million rows an hour.</td></tr>
+      <tr><td><b>ClickHouse</b> · live tables</td><td><code>live_rates</code> (events per second), <code>live_recent</code> (the last ~15 minutes, sorted by arrival) and <code>live_users</code> (one row per user). ClickHouse fills them on every insert, so the Live data page stays fast however big <code>events</code> gets.</td></tr>
+      <tr><td><b>PostgreSQL</b></td><td>Everything people configure: users, teams, keys, flags, rules, experiments, metrics, layers and rollouts. Also the results of every computation and the audit log.</td></tr>
+      <tr><td><b>Prometheus</b></td><td>Counters about the machinery: events/s, lag, SRM p-values. No user data; Grafana draws these.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================== 4 -->
+<section class="s" id="dashboard">
+  <div class="s-head"><span class="s-num">4</span><h2>The dashboard, page by page</h2></div>
+  <p class="lede">Open <a href="http://localhost:8080/" target="_blank" rel="noreferrer">localhost:8080</a> and sign in as <code>admin@acme.test</code> / <code>trialrun</code>. The left sidebar lists the pages. The top bar holds:</p>
+  <ul>
+    <li>the environment switch;</li>
+    <li><b>Alerts</b>: things the system noticed by itself (right now "SRM detected" on e-7 and "auto stop" on e-3);</li>
+    <li>who you are, and Sign out.</li>
+  </ul>
+
+  <h3 id="environments">prod, staging, dev: three separate worlds</h3>
+  <p>Real companies keep separate copies of their setup:</p>
+  <ul>
+    <li><b>dev</b> is where developers try things;</li>
+    <li><b>staging</b> is a rehearsal copy for testers;</li>
+    <li><b>prod</b> (production) is what real customers get.</li>
+  </ul>
+  <p>TrialRun keeps a full separate set for each environment: flags, experiments, metrics, layers, rollouts, config versions and API keys. The same flag name can exist in all three with different settings. A mistake in staging can never touch production users.</p>
+  <div class="envs">
+    <div class="env"><h4><span class="badge b-blue">prod</span></h4><p><b>12 flags, 10 experiments, 8 metrics, 4 layers.</b></p><p>All 5,000 events/s go here. Almost everything in this guide is about prod.</p></div>
+    <div class="env"><h4><span class="badge b-amber">staging</span></h4><p><b>1 flag, no experiments, no traffic.</b></p><p><code>new-checkout</code> with default <b>true</b>, so testers always see the new checkout. In prod the same flag defaults to false and an experiment decides.</p></div>
+    <div class="env"><h4><span class="badge b-gray">dev</span></h4><p><b>Empty.</b></p><p>The safe place to try the forms. Nothing created here touches prod.</p></div>
+  </div>
+  <ul>
+    <li><b>API keys belong to one environment.</b> A staging key asking for prod gets <code>403</code>.</li>
+    <li><b>Changing prod needs the prod-approver role</b> (both teams require it). In staging and dev an editor is enough.</li>
+    <li>The <b>kill switch</b> works anywhere without approval, because it is an emergency action.</li>
+    <li>Your browser remembers the switch. The Audit log and API keys pages show all environments, with an "Env" column.</li>
+  </ul>
+
+  <div class="card page-card" id="p-experiments">
+    <h3>Experiments <a href="http://localhost:8080/experiments" target="_blank" rel="noreferrer">open ↗</a></h3>
+    <p>The start page: every experiment in the chosen environment.</p>
+    <div class="label">Data</div>
+    <p>Each row shows:</p>
+    <ul>
+      <li>name and id;</li>
+      <li><b>status</b>: <span class="badge b-gray">draft</span> <span class="badge b-blue">running</span> <span class="badge b-amber">paused</span> <span class="badge b-gray">stopped</span> <span class="badge b-green">completed</span>;</li>
+      <li><b>health</b>: <span class="badge b-green">healthy</span>, <span class="badge b-red">SRM detected</span> or <span class="badge b-red">guardrail breached</span>;</li>
+      <li>layer and bucket range, traffic, variant split, test type, and when it started.</li>
+    </ul>
+    <p>Right now:</p>
+    <ul>
+      <li>9 are running.</li>
+      <li>e-3 shows <span class="badge b-green">completed</span> with <span class="badge b-red">guardrail breached</span>. Its pages loaded 30% slower, so it was stopped automatically and its final result was frozen.</li>
+      <li>e-7 shows <span class="badge b-red">SRM detected</span>.</li>
+    </ul>
+    <div class="label">What you can do</div>
+    <ul>
+      <li>Click an experiment to open its results.</li>
+      <li><b>New experiment</b> opens a form in four parts:
+        <ul>
+          <li>Basics: key, flag, layer, traffic and hypothesis.</li>
+          <li>Variants, in basis points; they must total 10,000.</li>
+          <li>Metrics and guardrails, each guardrail with an ALERT or AUTO_STOP action.</li>
+          <li>Statistics: A/B or bandit, sequential or fixed test, alpha, MDE, Holm or BH, CUPED with pre-period days, and the action on SRM.</li>
+        </ul>
+        It creates a draft, which you start from the draft's results page.</li>
+    </ul>
+    <div class="callout info">Try it in <b>dev</b>: enter allocations that don't add up to 10,000. The API refuses with 422, and the form lists every problem.</div>
+  </div>
+
+  <div class="card page-card" id="p-results">
+    <h3>One experiment: the results page <a href="http://localhost:8080/experiments/e-4" target="_blank" rel="noreferrer">open e-4 ↗</a></h3>
+    <p>Recomputed every 60 seconds. From top to bottom:</p>
+    <ul>
+      <li><b>Recommendation</b>: "Ship treatment", "Keep running", "Investigate the sample ratio mismatch", "Stop: a guardrail is breached" and so on.</li>
+      <li><b>Buttons</b>: Start, Pause, Resume, Stop, and <b>Compute now</b> (skips the 60-second wait).</li>
+      <li><b>Sample ratio check</b>:
+        <ul>
+          <li>observed vs expected users per variant, with a chi-squared p-value (below 0.001 is an alarm);</li>
+          <li>a breakdown that ranks platform, country and SDK version by how broken each is;</li>
+          <li>when it fires, all metric results are hidden, because they cannot be trusted.</li>
+        </ul></li>
+      <li><b>One card per metric</b>:
+        <ul>
+          <li>users and the mean per variant;</li>
+          <li>a bar of the relative effect with its range: green = significantly better, red = worse, grey = not significant;</li>
+          <li><i>Frequentist</i>: effect, interval, p-value, adjusted p-value, CUPED reduction and "≈ X% fewer users needed";</li>
+          <li><i>Bayesian</i>: P(treatment better), credible interval, expected loss.</li>
+        </ul></li>
+      <li><b>Guardrails</b>: metrics that must not get worse; a breach can stop the experiment automatically.</li>
+      <li><b>Primary metric over time</b>: the effect, its range and the p-value, run by run.</li>
+      <li><b>Bandit</b> (e-9 only): P(best) per variant and the traffic split moving toward the winner. p-values are hidden here.</li>
+      <li><b>Data quality</b>: unique events, late events excluded, how fresh the data is.</li>
+      <li><b>Ramp traffic</b>: give the experiment a bigger share of its layer.</li>
+      <li><b>Assignment lookup</b>: type u-42 to compare the variant the hash function gives with what the exposure log recorded.</li>
+    </ul>
+  </div>
+
+  <div class="card page-card" id="p-live">
+    <h3>Live data <a href="http://localhost:8080/live" target="_blank" rel="noreferrer">open ↗</a></h3>
+    <p>The raw events, read straight from ClickHouse and updated every 2–3 seconds. This is where you <i>see</i> the 100,000 users and the 5,000 events per second.</p>
+    <div class="label">Data</div>
+    <ul>
+      <li><b>Five numbers</b>: events per second; users active in the last 5 minutes and the last hour; users seen in total (100,000); events stored.</li>
+      <li><b>Events per second, last 2 minutes</b>: averaged over 5 seconds, because events arrive in batches of up to 1,000.</li>
+      <li><b>What users are doing</b>: each event name, its rate and what it means.</li>
+      <li><b>Who the active users are</b>: platform, country and SDK mix, matching section 3.</li>
+      <li><b>Users in each experiment</b>: users per variant, actual vs planned share. A red row is SRM.</li>
+      <li><b>Newest events</b>: the last 40 arrivals, filterable by type and event name.</li>
+      <li><b>Look up a user</b>:
+        <ul>
+          <li>traits and visits;</li>
+          <li>the experiments and variants they are in, and their totals;</li>
+          <li>a timeline with "history" and "late: not counted" tags;</li>
+          <li>how many duplicate copies were removed.</li>
+        </ul></li>
+    </ul>
+    <div class="label">What you can do</div>
+    <ul>
+      <li>Pause the updates, filter the events, and click any user (or press "Random user").</li>
+      <li>Links such as <code>/live?user=u-42</code> can be bookmarked.</li>
+    </ul>
+  </div>
+
+  <div class="card page-card" id="p-flags">
+    <h3>Flags <a href="http://localhost:8080/flags" target="_blank" rel="noreferrer">open ↗</a></h3>
+    <div class="label">Data</div>
+    <p>Your team's flags (12 in prod), each with its state (on, off, or killed in red), default value, number of rules, version and last update.</p>
+    <ul>
+      <li><b>10 flags are driven by experiments.</b> Seven are true/false. Three carry the variant name as text: <code>one-click-pay</code>, <code>search-filters</code> and <code>pricing-layout</code>.</li>
+      <li><b>dark-mode</b> finished a gradual rollout: 1% → 10% after 2 min → 50% after 5 → 100% after 10.</li>
+      <li><b>beta-banner</b> uses targeting rules. Everyone with an <code>acme.test</code> email gets it; PK users on the pro plan get it 50% of the time.</li>
+      <li><b>Rollout schedules</b> lists each rollout with its steps. "Gated" means each step waits for healthy guardrails.</li>
+    </ul>
+    <div class="label">What you can do</div>
+    <ul>
+      <li><b>Enable / Disable</b>: a normal change. In prod it needs the prod-approver role.</li>
+      <li><b>Kill</b>: asks for a reason; everyone gets the default within about a second. <b>Restore</b> undoes it.</li>
+      <li><b>New flag</b>: a key, a default value as JSON (<code>false</code>, <code>"control"</code>, <code>{"color":"red"}</code>) and a description.</li>
+      <li><b>Click a flag</b> for its detail page:
+        <ul>
+          <li>the evaluation order (killed → rules → experiment → default);</li>
+          <li>a rules editor: JSON plus a reason, which goes to the audit log;</li>
+          <li>"Schedule a gradual rollout", for example <code>1@0, 10@1440, 50@4320, 100@10080</code> for days 0, 1, 3 and 7;</li>
+          <li>the flag's change history.</li>
+        </ul></li>
+    </ul>
+  </div>
+
+  <div class="card page-card" id="p-layers">
+    <h3>Layers <a href="http://localhost:8080/layers" target="_blank" rel="noreferrer">open ↗</a></h3>
+    <p>Each layer splits users into 10,000 buckets: <code>murmur3(layer salt + ":" + user id) mod 10000</code>. Every experiment owns its own bucket range, and one coloured bar per layer shows who owns what.</p>
+    <p>The page is read-only. You create a layer by typing a new name in the New experiment form.</p>
+    <table>
+      <thead><tr><th>Layer</th><th>Experiments and bucket ranges</th></tr></thead>
+      <tbody>
+        <tr><td>checkout</td><td>e-1 checkout-v2 0–3999 · e-2 one-click-pay 4000–6999 · e-3 checkout-widget 7000–9999 (completed)</td></tr>
+        <tr><td>search</td><td>e-4 search-ranking-ml 0–4999 · e-5 search-autocomplete 5000–7999 · e-6 search-filters 8000–9999</td></tr>
+        <tr><td>onboarding</td><td>e-7 onboarding-tour 0–5999 · e-8 signup-copy 6000–9999</td></tr>
+        <tr><td>pricing</td><td>e-9 pricing-bandit 0–4999 · e-10 annual-discount 5000–9999</td></tr>
+      </tbody>
+    </table>
+    <p><b>Why it matters:</b> a user is in at most one experiment per layer, so two checkout experiments never collide. The same user can still be in one checkout, one search, one onboarding and one pricing experiment at the same time.</p>
+  </div>
+
+  <div class="card page-card" id="p-sims">
+    <h3>Simulations <a href="http://localhost:8080/simulations" target="_blank" rel="noreferrer">open ↗</a></h3>
+    <p>The "is the maths honest?" page. Each button runs our statistics code on thousands of made-up experiments inside the API. It takes a few seconds and touches no real data.</p>
+    <table>
+      <thead><tr><th>Card</th><th>What it proves</th><th>A good result</th></tr></thead>
+      <tbody>
+        <tr><td>A/A tests</td><td>With no real difference, how often is a result "significant"?</td><td>
+          <div>About 5% with one look (36–64 of 1,000).</div>
+          <div>Far more with naive peeking; at or under 5% with the sequential test.</div>
+          <div>A flat histogram and a diagonal QQ plot.</div></td></tr>
+        <tr><td>CUPED</td><td>How much noise history removes</td><td>Close to the theory, 1 − ρ²</td></tr>
+        <tr><td>Bayesian vs frequentist</td><td>Whether they agree, and whether the Bayesian rule fixes peeking</td><td>They mostly agree; peeking still inflates errors</td></tr>
+        <tr><td>Bandit</td><td>Thompson sampling vs a fixed 33/33/33 split</td><td>The bandit earns more conversions</td></tr>
+        <tr><td>Power check</td><td>Is a real 5% lift found as often as planned?</td><td>Close to the planned power</td></tr>
+        <tr><td>SRM false alarms</td><td>How often SRM fires on healthy experiments</td><td>About 0.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card page-card" id="p-audit">
+    <h3>Audit log <a href="http://localhost:8080/audit" target="_blank" rel="noreferrer">open ↗</a></h3>
+    <div class="label">Data</div>
+    <p>Every change, by a person or by the system. Each row shows when, actor, entity, action, environment, reason and hash. Click a row for its before and after values. There were 69 entries when this was written:</p>
+    <table>
+      <thead><tr><th>Actor</th><th>What it did</th></tr></thead>
+      <tbody>
+        <tr><td><code>system:bootstrap</code></td><td>created the org, teams and keys</td></tr>
+        <tr><td><code>key:tr_man_prod…</code></td><td>the seed script: created metrics, flags and experiments, and started them</td></tr>
+        <tr><td><code>system:scheduler</code></td><td>the dark-mode rollout steps</td></tr>
+        <tr><td><code>system:stats-service</code></td><td>bandit reallocations (e-9), "SRM detected" (e-7), and the auto-stop of e-3 with its evidence</td></tr>
+        <tr><td><code>user:admin@acme.test</code></td><td>a kill and restore of new-checkout (a kill-switch test)</td></tr>
+      </tbody>
+    </table>
+    <div class="label">What you can do</div>
+    <p><b>Verify hash chain.</b> Each row stores SHA-256(previous hash + its own data), so editing or deleting any row breaks the chain.</p>
+  </div>
+
+  <div class="card page-card" id="p-keys">
+    <h3>API keys <a href="http://localhost:8080/keys" target="_blank" rel="noreferrer">open ↗</a> <span class="badge b-gray">admins only</span></h3>
+    <p>Keys are how apps and scripts talk to TrialRun. Each key works in one environment only, and there are three kinds:</p>
+    <ul>
+      <li><b>SERVER</b> reads the full signed config.</li>
+      <li><b>CLIENT</b> is public (it ships inside apps) and can only evaluate flags and send events.</li>
+      <li><b>MANAGEMENT</b> is for scripts that use the API.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Key (growth)</th><th>Kind</th><th>Env</th><th>Used by</th></tr></thead>
+      <tbody>
+        <tr><td>mgmt-prod</td><td>MANAGEMENT</td><td>prod</td><td>the seed script</td></tr>
+        <tr><td>mgmt-staging</td><td>MANAGEMENT</td><td>staging</td><td>the seed script (the staging flag)</td></tr>
+        <tr><td>server-prod</td><td>SERVER</td><td>prod</td><td>the load generator's SDK</td></tr>
+        <tr><td>client-prod</td><td>CLIENT</td><td>prod</td><td>an example browser/mobile key</td></tr>
+        <tr><td>server-staging</td><td>SERVER</td><td>staging</td><td>an example staging key</td></tr>
+      </tbody>
+    </table>
+    <p><b>Create a key</b>: pick the kind, environment and name. The full key is shown <b>once</b>; only its SHA-256 hash is stored.</p>
+  </div>
+
+  <h3 id="roles">Who can do what</h3>
+  <p>The demo users all have the password <code>trialrun</code>.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th></th><th>viewer@acme.test<br><small>viewer</small></th><th>ed@acme.test<br><small>editor</small></th><th>admin@acme.test<br><small>admin + approver</small></th><th>pay@acme.test<br><small>payments admin + approver</small></th></tr></thead>
+    <tbody>
+      <tr><td>See flags, experiments, results, live data, audit</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td><td>payments' own only</td></tr>
+      <tr><td>Change staging and dev</td><td class="no">no (403)</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+      <tr><td>Change prod</td><td class="no">no</td><td class="no">no: needs approver</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+      <tr><td>Kill switch (emergency)</td><td class="no">no</td><td class="yes">yes, even in prod</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+      <tr><td>API keys page</td><td class="no">no</td><td class="no">no</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>Team isolation:</b> sign in as <code>pay@acme.test</code>. You see only the <code>payments-retry</code> flag and no experiments. In Live data, none of growth's exposures appear.</p>
+</section>
+
+<!-- ================================================================== 5 -->
+<section class="s" id="experiments">
+  <div class="s-head"><span class="s-num">5</span><h2>The 10 experiments and what you should see</h2></div>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Id</th><th>Experiment</th><th>Layer</th><th class="num">Traffic</th><th>Built-in truth</th><th>What you should see</th></tr></thead>
+    <tbody>
+      <tr><td>e-1</td><td>checkout-v2</td><td>checkout</td><td class="num">40%</td><td>treatment +10% purchases</td><td>the lift grows toward significance over time</td></tr>
+      <tr><td>e-2</td><td>one-click-pay</td><td>checkout</td><td class="num">30%</td><td>apple-pay +4%, card-first −1%</td><td>a fixed-horizon test, so it warns if read early</td></tr>
+      <tr><td>e-3</td><td>checkout-widget</td><td>checkout</td><td class="num">30%</td><td>treatment pages load 30% slower</td><td><span class="badge b-red">auto-stopped</span> by the page-load guardrail, then completed</td></tr>
+      <tr><td>e-4</td><td>search-ranking-ml</td><td>search</td><td class="num">50%</td><td>treatment +6% clicks</td><td>"Ship treatment". Measured +6.2%, p = 0.0000000015</td></tr>
+      <tr><td>e-5</td><td>search-autocomplete</td><td>search</td><td class="num">30%</td><td>no effect at all</td><td>nothing significant, which is correct</td></tr>
+      <tr><td>e-6</td><td>search-filters</td><td>search</td><td class="num">20%</td><td>chips +3% clicks, sidebar −2%</td><td>3 variants, with the Benjamini-Hochberg correction</td></tr>
+      <tr><td>e-7</td><td>onboarding-tour</td><td>onboarding</td><td class="num">60%</td><td>treatment +5% signups, <b>broken SDK</b></td><td><span class="badge b-red">SRM detected</span>; the breakdown points at SDK 2.3.1; results hidden</td></tr>
+      <tr><td>e-8</td><td>signup-copy</td><td>onboarding</td><td class="num">40%</td><td>v2 +8% signups</td><td>"Ship v2"</td></tr>
+      <tr><td>e-9</td><td>pricing-bandit</td><td>pricing</td><td class="num">50%</td><td>annual-first +30%, monthly-first −10%</td><td><span class="badge b-purple">bandit</span>: traffic moves to annual-first (about 68% of its users so far)</td></tr>
+      <tr><td>e-10</td><td>annual-discount</td><td>pricing</td><td class="num">50%</td><td>treatment +6% revenue per purchase</td><td>revenue is noisy, so it needs many users</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><b>e-7, measured:</b> control 29,481 vs treatment 28,590 users; SRM p = 0.0002 (the alarm fires below 0.001). The breakdown ranks SDK 2.3.1 first, with p ≈ 10<sup>−20</sup>.</li>
+    <li><b>CUPED, measured:</b> variance fell 37% on clicks and 30% on searches, but only 1–6% on purchases and revenue. Purchases are rare, so a user's history predicts them poorly. That difference is real, not a bug.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== 6 -->
+<section class="s" id="flows">
+  <div class="s-head"><span class="s-num">6</span><h2>How data moves through the system</h2></div>
+  <p class="lede">There are two paths: a <b>fast</b> one for flags and a <b>correct</b> one for metrics.</p>
+  <h3>Flag path: a change reaches every app within 5 seconds</h3>
+  <div class="flow">
+    <div class="box"><b>Dashboard</b></div><span class="arrow">→</span>
+    <div class="box"><b>mgmt-api</b><small>saves to PostgreSQL, signs (Ed25519)</small></div><span class="arrow">→</span>
+    <div class="box"><b>Redis</b><small>pub/sub message</small></div><span class="arrow">→</span>
+    <div class="box"><b>flag-service</b><small>verifies, swaps in memory</small></div><span class="arrow">→</span>
+    <div class="box"><b>nginx</b><small>1-second cache</small></div><span class="arrow">→</span>
+    <div class="box"><b>SDKs</b><small>SSE push + poll every 3 s</small></div>
+  </div>
+  <p class="flow-note">The kill switch goes straight through Redis. Measured: 145 ms from pressing Kill to "killed".</p>
+  <h3>Metrics path: results every computation cycle</h3>
+  <div class="flow">
+    <div class="box"><b>SDKs</b><small>batches of ≤ 1,000</small></div><span class="arrow">→</span>
+    <div class="box"><b>ingest-api</b><small>validates, 202</small></div><span class="arrow">→</span>
+    <div class="box"><b>Kafka</b><small>6 partitions</small></div><span class="arrow">→</span>
+    <div class="box"><b>consumer</b><small>10,000-row inserts</small></div><span class="arrow">→</span>
+    <div class="box"><b>ClickHouse</b><small>deduped by event id</small></div><span class="arrow">→</span>
+    <div class="box"><b>stats-service</b><small>tests, SRM, guardrails, bandit</small></div><span class="arrow">→</span>
+    <div class="box"><b>PostgreSQL</b><small>results</small></div><span class="arrow">→</span>
+    <div class="box"><b>Dashboard</b></div>
+  </div>
+  <p class="flow-note">Measured: about 5,000 events/s in, about 5,000 rows/s into ClickHouse, Kafka lag under 1 s, zero rejected. The Live data page reads ClickHouse's live tables directly.</p>
+</section>
+
+<!-- ================================================================== 7 -->
+<section class="s" id="tech">
+  <div class="s-head"><span class="s-num">7</span><h2>Technologies: what each does and where it is</h2></div>
+  <p class="lede">Every technology in the project, its job here, and the files where you can see it at work. Click a path to copy it.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:22%">Technology</th><th>Purpose in this project</th><th style="width:36%">Where in the code</th></tr></thead>
+    <tbody>
+      <tr class="sub"><th colspan="3">Frontend</th></tr>
+      <tr><td><b>React 18</b> + React Router</td><td>The dashboard: one component per page. The router maps URLs like <code>/experiments/e-4</code> to pages.</td><td class="loc"><div><span class="path">frontend/src/App.jsx</span> <span class="fn">routes, sidebar</span></div><div><span class="path">frontend/src/</span> <span class="fn">one folder per page</span></div></td></tr>
+      <tr><td><b>Vite</b></td><td>Builds the React code into static files, and runs a dev server with an API proxy.</td><td class="loc"><div><span class="path">frontend/vite.config.js</span></div><div><span class="path">deploy/web.Dockerfile</span></div></td></tr>
+      <tr><td><b>Recharts</b></td><td>All the charts: effect bars, history, bandit split, A/A histograms and QQ plots, live events per second.</td><td class="loc"><div><span class="path">frontend/src/results/charts.jsx</span></div><div><span class="path">frontend/src/simulations/SimulationsPage.jsx</span></div><div><span class="path">frontend/src/live/LivePage.jsx</span></div></td></tr>
+
+      <tr class="sub"><th colspan="3">Backend services</th></tr>
+      <tr><td><b>Python 3.12</b></td><td>The language of every service, the statistics library, the SDK and the tools.</td><td class="loc"><div><span class="path">services/</span> <span class="path">stats/</span> <span class="path">tools/</span></div></td></tr>
+      <tr><td><b>FastAPI</b> + Uvicorn</td><td>The three HTTP services. FastAPI also generates the API docs at /docs; Uvicorn runs the services.</td><td class="loc"><div><span class="path">services/mgmt_api/app.py</span></div><div><span class="path">services/flag_service/app.py</span></div><div><span class="path">services/ingest_api/app.py</span></div></td></tr>
+      <tr><td><b>Pydantic</b></td><td>Validates every request body and answers 422 with the reasons.</td><td class="loc"><div><span class="path">services/mgmt_api/schemas.py</span></div><div><span class="path">services/ingest_api/app.py</span> <span class="fn">EventIn</span></div></td></tr>
+      <tr><td><b>SQLAlchemy</b> + psycopg</td><td>The PostgreSQL tables as Python classes, plus the driver. Each session sets the tenant for row-level security.</td><td class="loc"><div><span class="path">services/common/models.py</span></div><div><span class="path">services/common/db.py</span></div></td></tr>
+      <tr><td><b>PyJWT</b> + scrypt</td><td>Dashboard login tokens. Passwords are hashed with scrypt and API keys with SHA-256.</td><td class="loc"><div><span class="path">services/common/auth.py</span></div></td></tr>
+      <tr><td><b>cryptography</b> (Ed25519)</td><td>Signs every flag config. The SDKs verify the signature; the JavaScript SDK uses the browser's WebCrypto.</td><td class="loc"><div><span class="path">services/common/signing.py</span></div><div><span class="path">sdk/python/trialrun_sdk/signing.py</span></div><div><span class="path">sdk/javascript/src/verify.js</span></div></td></tr>
+      <tr><td><b>NumPy</b></td><td>Arrays for the statistics. Every test and distribution function is our own code.</td><td class="loc"><div><span class="path">stats/</span></div></td></tr>
+      <tr><td><b>httpx</b>, <b>orjson</b></td><td>httpx is the HTTP client of the SDK and the seed tool. orjson gives fast JSON on the event path.</td><td class="loc"><div><span class="path">sdk/python/trialrun_sdk/client.py</span></div><div><span class="path">services/consumer/worker.py</span></div></td></tr>
+      <tr><td><b>prometheus-client</b></td><td>Each service publishes counters at <code>/metrics</code>: events/s, lag, SRM p-values and more.</td><td class="loc"><div><span class="path">services/consumer/worker.py</span> <span class="fn">LAG_SECONDS, LAG_EVENTS</span></div><div><span class="path">services/stats_service/main.py</span></div></td></tr>
+
+      <tr class="sub"><th colspan="3">Data and messaging</th></tr>
+      <tr><td><b>PostgreSQL 16</b></td><td>The source of truth for configuration, results and the audit log, with row-level security per team.</td><td class="loc"><div><span class="path">services/common/schema.py</span> <span class="fn">create_schema, security_statements</span></div></td></tr>
+      <tr><td><b>ClickHouse 24.8</b> (clickhouse-connect)</td><td>The event store: it adds up millions of rows fast and removes duplicates by event id. Small live tables feed the Live data page.</td><td class="loc"><div><span class="path">services/common/eventstore.py</span></div><div><span class="path">services/common/livedata.py</span></div><div><span class="path">deploy/clickhouse/</span></div></td></tr>
+      <tr><td><b>Kafka 3.9</b> (KRaft, confluent-kafka)</td><td>A buffer between "events arrive" and "events are stored", so bursts are never lost and never block the API.</td><td class="loc"><div><span class="path">services/common/broker.py</span></div><div><span class="path">tools/init_stack.py</span> <span class="fn">ensure_kafka</span></div></td></tr>
+      <tr><td><b>Redis 7</b></td><td>Instant messages between services ("config changed", "kill", "compute now") and the bandit's sticky variants.</td><td class="loc"><div><span class="path">services/common/bus.py</span></div><div><span class="path">services/common/publisher.py</span></div><div><span class="path">services/flag_service/sync.py</span></div></td></tr>
+
+      <tr class="sub"><th colspan="3">Operations</th></tr>
+      <tr><td><b>Docker Compose</b></td><td>Starts the 16 containers, with memory limits, health checks and start order.</td><td class="loc"><div><span class="path">docker-compose.yml</span></div><div><span class="path">deploy/python.Dockerfile</span></div></td></tr>
+      <tr><td><b>nginx</b></td><td>The front door on :8080. It routes URLs, caches the signed config for 1 s, and serves the dashboard and this guide.</td><td class="loc"><div><span class="path">deploy/nginx/edge.conf</span></div><div><span class="path">deploy/nginx/web.conf</span></div></td></tr>
+      <tr><td><b>Prometheus</b></td><td>Collects every service's counters every 5 s.</td><td class="loc"><div><span class="path">deploy/prometheus/prometheus.yml</span></div></td></tr>
+      <tr><td><b>Grafana</b></td><td>Draws those counters as the "TrialRun" dashboard on :3001.</td><td class="loc"><div><span class="path">tools/gen_grafana_dashboard.py</span></div><div><span class="path">deploy/grafana/</span></div></td></tr>
+
+      <tr class="sub"><th colspan="3">Testing</th></tr>
+      <tr><td><b>pytest</b></td><td>The automated suite (80 tests): statistics, bucketing, APIs, exactly-once, propagation, A/A, live data.</td><td class="loc"><div><span class="path">tests/</span></div><div><span class="path">tests/conftest.py</span> <span class="fn">fixtures</span></div></td></tr>
+      <tr><td><b>Hypothesis</b></td><td>Property tests on random inputs: layers never share users, and buckets are uniform.</td><td class="loc"><div><span class="path">tests/test_bucketing.py</span></div></td></tr>
+      <tr><td><b>SciPy</b>, <b>statsmodels</b>, <b>mmh3</b></td><td>Reference implementations that our distributions, tests and MurmurHash are checked against.</td><td class="loc"><div><span class="path">tests/test_tests_vs_scipy.py</span></div><div><span class="path">tests/test_distributions_vs_scipy.py</span></div></td></tr>
+      <tr><td><b>chdb</b>, <b>fakeredis</b></td><td>Embedded ClickHouse and an in-memory Redis, so the real SQL and messaging run in tests without Docker.</td><td class="loc"><div><span class="path">tests/conftest.py</span> <span class="fn">chdb_store, platform</span></div></td></tr>
+      <tr><td><b>node:test</b></td><td>The JavaScript SDK's tests, against the shared vectors and signing fixture.</td><td class="loc"><div><span class="path">sdk/javascript/test/</span></div></td></tr>
+
+      <tr class="sub"><th colspan="3">Algorithms we wrote ourselves</th></tr>
+      <tr><td><b>MurmurHash3</b></td><td>Deterministic bucketing, identical in Python and JavaScript.</td><td class="loc"><div><span class="path">sdk/python/trialrun_sdk/murmur3.py</span></div><div><span class="path">sdk/javascript/src/murmur3.js</span></div></td></tr>
+      <tr><td><b>Welch t, z, delta method</b></td><td>Fixed-horizon tests for means, conversions and ratios.</td><td class="loc"><div><span class="path">stats/ttest.py</span></div></td></tr>
+      <tr><td><b>t, normal, χ² distributions</b></td><td>p-values without SciPy, using the incomplete beta and gamma functions.</td><td class="loc"><div><span class="path">stats/distributions.py</span></div></td></tr>
+      <tr><td><b>mSPRT</b></td><td>The sequential test that may be checked at any time.</td><td class="loc"><div><span class="path">stats/sequential.py</span></div></td></tr>
+      <tr><td><b>CUPED</b></td><td>Variance reduction with pre-experiment data.</td><td class="loc"><div><span class="path">stats/cuped.py</span></div></td></tr>
+      <tr><td><b>Holm, Benjamini-Hochberg</b></td><td>Multiple-testing corrections.</td><td class="loc"><div><span class="path">stats/multiple_testing.py</span></div></td></tr>
+      <tr><td><b>Chi-squared SRM</b></td><td>The sample ratio mismatch check and its per-segment diagnosis.</td><td class="loc"><div><span class="path">stats/srm.py</span></div></td></tr>
+      <tr><td><b>Beta-Binomial, normal posterior</b></td><td>The Bayesian view.</td><td class="loc"><div><span class="path">stats/bayes.py</span></div></td></tr>
+      <tr><td><b>Thompson sampling</b></td><td>The multi-armed bandit.</td><td class="loc"><div><span class="path">stats/bandit.py</span></div></td></tr>
+      <tr><td><b>Simulations, power</b></td><td>A/A, peeking, CUPED sweep, Bayes agreement, bandit comparison, power and SRM false alarms.</td><td class="loc"><div><span class="path">stats/simulation.py</span></div><div><span class="path">stats/power.py</span></div></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================================================================== 8 -->
+<section class="s" id="code">
+  <div class="s-head"><span class="s-num">8</span><h2>Code map: where everything is</h2></div>
+  <p class="lede">The project folder, one card per part, with the job of each file. Paths inside a card are relative to the card's folder.</p>
+  <div class="tree">
+    <div class="card"><h4>stats/</h4><p class="d">Our statistics library (pure Python + NumPy).</p><dl>
+      <dt><span class="path">stats/engine.py</span></dt><dd>analyze(): runs one metric across variants (test, CUPED, Bayes, sequential)</dd>
+      <dt><span class="path">stats/ttest.py</span></dt><dd>Welch t-test, two-proportion z-test, delta-method ratio test</dd>
+      <dt><span class="path">stats/distributions.py</span></dt><dd>normal, t and χ² functions written from scratch</dd>
+      <dt><span class="path">stats/sequential.py</span></dt><dd>mSPRT, always-valid p-values, confidence sequences</dd>
+      <dt><span class="path">stats/cuped.py</span></dt><dd>the CUPED adjustment and the measured variance reduction</dd>
+      <dt><span class="path">stats/multiple_testing.py</span></dt><dd>Holm and Benjamini-Hochberg</dd>
+      <dt><span class="path">stats/srm.py</span></dt><dd>the SRM chi-squared check and segment breakdown</dd>
+      <dt><span class="path">stats/bayes.py</span></dt><dd>Beta-Binomial and normal posteriors, P(better), expected loss</dd>
+      <dt><span class="path">stats/bandit.py</span></dt><dd>Thompson sampling with a 5% floor; the bandit simulation</dd>
+      <dt><span class="path">stats/simulation.py</span></dt><dd>A/A, peeking, CUPED, Bayes, bandit, power and SRM simulations</dd>
+      <dt><span class="path">stats/power.py</span></dt><dd>sample-size and power formulas</dd>
+    </dl></div>
+
+    <div class="card"><h4>services/mgmt_api/</h4><p class="d">The management API: everything the dashboard does.</p><dl>
+      <dt><span class="path">services/mgmt_api/app.py</span></dt><dd>all HTTP routes, login, the rollout scheduler thread</dd>
+      <dt><span class="path">services/mgmt_api/service.py</span></dt><dd>Domain: flags, experiments, kill, rollouts, keys, audit, roles</dd>
+      <dt><span class="path">services/mgmt_api/schemas.py</span></dt><dd>Pydantic request models (the 422 rules)</dd>
+      <dt><span class="path">services/mgmt_api/allocation.py</span></dt><dd>bucket ranges inside a layer</dd>
+      <dt><span class="path">services/mgmt_api/results_view.py</span></dt><dd>shapes stored results for /results, /health and /history</dd>
+      <dt><span class="path">services/mgmt_api/live.py</span></dt><dd>/api/live/*, the Live data page, with a short cache</dd>
+    </dl></div>
+
+    <div class="card"><h4>services/flag_service/</h4><p class="d">Answers "is flag X on for user Y?" from memory.</p><dl>
+      <dt><span class="path">services/flag_service/app.py</span></dt><dd>/evaluate, /config (signed), /stream (SSE), key checks, bandit stickiness</dd>
+      <dt><span class="path">services/flag_service/store.py</span></dt><dd>ConfigStore: verified configs in memory, killed flags</dd>
+      <dt><span class="path">services/flag_service/sync.py</span></dt><dd>Syncer: Redis messages, plus a reload from PostgreSQL every 30 s</dd>
+    </dl></div>
+
+    <div class="card"><h4>services/ingest_api/ · consumer/ · stats_service/</h4><p class="d">The metrics path.</p><dl>
+      <dt><span class="path">services/ingest_api/app.py</span></dt><dd>POST /api/events: validate, send to Kafka, answer 202 or 429</dd>
+      <dt><span class="path">services/consumer/worker.py</span></dt><dd>BatchWorker: Kafka → ClickHouse, commit after the insert</dd>
+      <dt><span class="path">services/consumer/main.py</span></dt><dd>the loop and the lag metrics</dd>
+      <dt><span class="path">services/stats_service/compute.py</span></dt><dd>Computer: SRM, metrics, guardrails, auto-stop, bandit, decision</dd>
+      <dt><span class="path">services/stats_service/main.py</span></dt><dd>the schedule and "compute now" requests</dd>
+    </dl></div>
+
+    <div class="card"><h4>services/common/</h4><p class="d">Shared by all services.</p><dl>
+      <dt><span class="path">services/common/models.py</span></dt><dd>the PostgreSQL tables (SQLAlchemy)</dd>
+      <dt><span class="path">services/common/schema.py</span></dt><dd>creates tables, roles and row-level security policies</dd>
+      <dt><span class="path">services/common/db.py</span></dt><dd>sessions that set the tenant for row-level security</dd>
+      <dt><span class="path">services/common/auth.py</span></dt><dd>passwords, tokens, API keys, roles</dd>
+      <dt><span class="path">services/common/eventstore.py</span></dt><dd>the ClickHouse schema and experiment queries, plus an in-memory twin for tests</dd>
+      <dt><span class="path">services/common/livedata.py</span></dt><dd>live tables and queries for the Live data page</dd>
+      <dt><span class="path">services/common/config_builder.py</span></dt><dd>builds the per-environment flag config</dd>
+      <dt><span class="path">services/common/signing.py</span></dt><dd>the Ed25519 signer</dd>
+      <dt><span class="path">services/common/publisher.py</span></dt><dd>signs and publishes configs; the kill fast path</dd>
+      <dt><span class="path">services/common/audit.py</span></dt><dd>audit rows and the hash chain</dd>
+      <dt><span class="path">services/common/broker.py</span></dt><dd>the Kafka producer and consumer</dd>
+      <dt><span class="path">services/common/bus.py</span></dt><dd>Redis channel names</dd>
+      <dt><span class="path">services/common/keycache.py</span></dt><dd>API-key lookup cache</dd>
+      <dt><span class="path">services/common/bootstrap.py</span></dt><dd>creates the first org, teams and keys</dd>
+      <dt><span class="path">services/common/settings.py</span></dt><dd>settings read from environment variables</dd>
+    </dl></div>
+
+    <div class="card"><h4>sdk/</h4><p class="d">Libraries an app uses; both languages behave identically.</p><dl>
+      <dt><span class="path">sdk/python/trialrun_sdk/</span></dt><dd>murmur3.py, evaluate.py, signing.py, client.py</dd>
+      <dt><span class="path">sdk/javascript/src/</span></dt><dd>murmur3.js, evaluate.js, verify.js, client.js</dd>
+      <dt><span class="path">sdk/test_vectors.json</span></dt><dd>10,000 shared bucketing cases</dd>
+      <dt><span class="path">sdk/signing_fixture.json</span></dt><dd>shared signed and tampered configs</dd>
+    </dl></div>
+
+    <div class="card"><h4>frontend/src/</h4><p class="d">The React dashboard.</p><dl>
+      <dt><span class="path">frontend/src/App.jsx</span></dt><dd>login, sidebar, routes, alerts</dd>
+      <dt><span class="path">frontend/src/experiments/</span></dt><dd>the experiments list and the New experiment form</dd>
+      <dt><span class="path">frontend/src/results/</span></dt><dd>the results page and its charts</dd>
+      <dt><span class="path">frontend/src/live/LivePage.jsx</span></dt><dd>Live data</dd>
+      <dt><span class="path">frontend/src/flags/</span></dt><dd>the flags list, kill, rollouts, flag detail</dd>
+      <dt><span class="path">frontend/src/layers/</span></dt><dd>the Layers page</dd>
+      <dt><span class="path">frontend/src/simulations/</span></dt><dd>the Simulations page</dd>
+      <dt><span class="path">frontend/src/audit/</span></dt><dd>the Audit log and API keys pages</dd>
+      <dt><span class="path">frontend/src/api.js</span></dt><dd>API client and login session</dd>
+      <dt><span class="path">frontend/src/hooks.js</span></dt><dd>the polling hook</dd>
+      <dt><span class="path">frontend/src/components/ui.jsx</span></dt><dd>shared UI pieces</dd>
+    </dl></div>
+
+    <div class="card"><h4>loadgen/ · tools/ · deploy/</h4><p class="d">Simulation, setup and infrastructure.</p><dl>
+      <dt><span class="path">loadgen/model.py</span></dt><dd>the 100,000 users, their traits and the built-in effects</dd>
+      <dt><span class="path">loadgen/generator.py</span></dt><dd>visits → events, duplicates, late events, SRM injection</dd>
+      <dt><span class="path">tools/init_stack.py</span></dt><dd>keys, schema, Kafka topic, org, teams and users</dd>
+      <dt><span class="path">tools/seed.py</span></dt><dd>metrics, flags, the 10 experiments, 14 days of history</dd>
+      <dt><span class="path">tools/gen_test_vectors.py</span></dt><dd>generates sdk/test_vectors.json</dd>
+      <dt><span class="path">tools/gen_grafana_dashboard.py</span></dt><dd>generates the Grafana dashboard</dd>
+      <dt><span class="path">deploy/</span></dt><dd>Dockerfiles, and config for nginx, ClickHouse, Prometheus and Grafana</dd>
+      <dt><span class="path">docker-compose.yml</span></dt><dd>all 16 containers</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ================================================================== 9 -->
+<section class="s" id="tests">
+  <div class="s-head"><span class="s-num">9</span><h2>Tests and what they prove</h2></div>
+  <p class="lede">80 Python tests pass (about 7 minutes) with <code>.venv/bin/python -m pytest</code>, with no Docker needed. The JavaScript SDK's 7 tests pass with <code>cd sdk/javascript &amp;&amp; npm test</code>.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:34%">Test file</th><th>What it proves</th></tr></thead>
+    <tbody>
+      <tr><td><span class="path">tests/test_bucketing.py</span></td><td>
+        <ul>
+          <li>The Python SDK matches all 10,000 vectors.</li>
+          <li>MurmurHash equals the reference C version.</li>
+          <li>Layers never share users (Hypothesis).</li>
+          <li>Buckets are uniform, and ramping up keeps users.</li>
+          <li>Flags evaluate in the right order.</li>
+        </ul></td></tr>
+      <tr><td><span class="path">sdk/javascript/test/</span></td><td>The JavaScript SDK matches the same vectors and verifies the same signed and tampered configs.</td></tr>
+      <tr><td><span class="path">tests/test_tests_vs_scipy.py</span></td><td>Welch, z, Holm and BH equal SciPy / statsmodels on 10,000 random cases, and the ratio test is calibrated.</td></tr>
+      <tr><td><span class="path">tests/test_distributions_vs_scipy.py</span></td><td>Our t, normal and χ² functions match SciPy to 1e-8, also in tiny tails.</td></tr>
+      <tr><td><span class="path">tests/test_stats_engine.py</span></td><td>
+        <ul>
+          <li>mSPRT equals the design formula, and its p-values never rise.</li>
+          <li>CUPED matches theory.</li>
+          <li>SRM detection and its breakdown work.</li>
+          <li>The Bayesian models and the bandit floor behave as designed.</li>
+          <li>Real effects are found.</li>
+        </ul></td></tr>
+      <tr><td><span class="path">tests/test_aa_simulations.py</span></td><td>
+        <ul>
+          <li>1,000 A/A tests land near 5%.</li>
+          <li>Peeking inflates the naive test but not the sequential one.</li>
+          <li>p-values are uniform, and the power check passes.</li>
+          <li>CUPED keeps A/A honest.</li>
+          <li>SRM false alarms are about 0.1%.</li>
+        </ul></td></tr>
+      <tr><td><span class="path">tests/test_exactly_once.py</span></td><td>Duplicates, shuffled order, late events and a consumer crash give identical results, on the in-memory store and on real ClickHouse SQL.</td></tr>
+      <tr><td><span class="path">tests/test_eventstore_parity.py</span></td><td>The in-memory twin and the ClickHouse SQL agree exactly, and a retry never turns an on-time event into a late one.</td></tr>
+      <tr><td><span class="path">tests/test_propagation.py</span></td><td>A flag change and a kill reach 50 SDKs with p99 under 5 s; polling alone is also under 5 s.</td></tr>
+      <tr><td><span class="path">tests/test_flag_service.py</span></td><td>
+        <ul>
+          <li>/evaluate returns the design's shape.</li>
+          <li>Cross-environment and cross-team keys are rejected.</li>
+          <li>Tampered or older configs are rejected.</li>
+          <li>A kill applies before the next config arrives.</li>
+        </ul></td></tr>
+      <tr><td><span class="path">tests/test_mgmt_api.py</span></td><td>
+        <ul>
+          <li>Every change publishes a new signed config; the design's experiment example works.</li>
+          <li>The kill fast path hits every environment.</li>
+          <li>Roles, prod approval, key scope and team isolation hold.</li>
+          <li>The audit chain catches tampering.</li>
+          <li>Rollouts step and gate correctly; the assignment endpoint is right.</li>
+        </ul></td></tr>
+      <tr><td><span class="path">tests/test_stats_service.py</span></td><td>
+        <ul>
+          <li>A real effect is found, in the design's result shape.</li>
+          <li>An injected SRM is detected and explained.</li>
+          <li>A slow treatment is auto-stopped.</li>
+          <li>The bandit shifts traffic and hides p-values.</li>
+          <li>The final result is frozen.</li>
+        </ul></td></tr>
+      <tr><td><span class="path">tests/test_ingest.py</span></td><td>The design's event example is accepted (202), and bad requests are rejected.</td></tr>
+      <tr><td><span class="path">tests/test_live_data.py</span></td><td>
+        <ul>
+          <li>Live rates, users, newest events and the user view work on real ClickHouse SQL.</li>
+          <li>Other teams' exposures are hidden.</li>
+          <li>A staging key is refused.</li>
+        </ul></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================================================================== 10 -->
+<section class="s" id="grafana">
+  <div class="s-head"><span class="s-num">10</span><h2>Grafana and Prometheus: the health of the machinery</h2></div>
+  <p class="lede"><a href="http://localhost:3001/" target="_blank" rel="noreferrer">localhost:3001</a> opens the "TrialRun" dashboard. It answers "is the pipeline healthy right now?" and never shows users or events: it is the speedometer, not the data. Panels refresh every 5 seconds.</p>
+  <table>
+    <thead><tr><th>Panel</th><th>What it shows</th><th>Healthy looks like</th></tr></thead>
+    <tbody>
+      <tr><td>Ingest rate</td><td>events accepted vs inserted into ClickHouse</td><td>two lines on top of each other, about 5,000/s</td></tr>
+      <tr><td>Kafka consumer lag (s / events)</td><td>how far storage is behind the arrivals</td><td>about 1 s; target under 5 s</td></tr>
+      <tr><td>ClickHouse insert rate</td><td>rows per second written</td><td>about 5,000/s</td></tr>
+      <tr><td>Ingest rejections</td><td>refused events by reason (bad key, invalid, pipeline full)</td><td>0</td></tr>
+      <tr><td>Producer queue</td><td>events waiting a few ms before going to Kafka</td><td>between 0 and about 1,000</td></tr>
+      <tr><td>Flag evaluations</td><td>calls to /evaluate by reason</td><td>low, because the load generator evaluates inside its SDK</td></tr>
+      <tr><td>Config propagation p50/p99</td><td>time for a config to reach the flag service</td><td>well under 5 s</td></tr>
+      <tr><td>Config version</td><td>rises with every change</td><td>steps up when you change something</td></tr>
+      <tr><td>SRM detected / SRM p-value</td><td>per experiment</td><td>e-7 at 1 with p below 0.001; the others at 0</td></tr>
+      <tr><td>Stats computations / time</td><td>computation runs and how long they take</td><td>steady</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info">
+    <p><b>Reading the first screenshot.</b> Grafana shows Pakistan time (UTC+5); logs and ClickHouse show UTC.</p>
+    <ul>
+      <li><b>The dip and spike around 03:25:</b> a ClickHouse restart. The consumer then caught up at about 12,000/s and nothing was lost.</li>
+      <li><b>"3 Mil events behind":</b> a measuring bug, now fixed.</li>
+      <li><b>The 15–17 K hump:</b> the import of the 14 days of history.</li>
+    </ul>
+  </div>
+
+  <h3 id="prometheus">Prometheus: the numbers behind Grafana</h3>
+  <p><a href="http://localhost:9090/" target="_blank" rel="noreferrer">localhost:9090</a> is where those numbers are stored. Every 5 seconds Prometheus reads <code>/metrics</code> from each service (mgmt-api, flag-service, ingest-api, consumer, stats-service, ClickHouse) and keeps the values.</p>
+  <p>Its page is a <b>query box, not a dashboard</b>, so it says "No data queried yet" until you type a query and press <b>Execute</b>. The <b>Graph</b> tab draws the value over time; <b>Table</b> shows the value right now. The links below open Prometheus with the query already filled in, on a one-hour graph. <b>Status → Targets</b> shows whether each service is being read.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:26%">Question</th><th>Query (PromQL)</th><th style="width:24%">Healthy looks like</th></tr></thead>
+    <tbody>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=sum%28rate%28trialrun_ingest_events_total%5B1m%5D%29%29&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">Events arriving per second</a></td><td><code>sum(rate(trialrun_ingest_events_total[1m]))</code></td><td>about 5,000</td></tr>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=sum%28rate%28trialrun_consumer_events_inserted_total%5B1m%5D%29%29&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">Events stored per second</a></td><td><code>sum(rate(trialrun_consumer_events_inserted_total[1m]))</code></td><td>the same as arriving</td></tr>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=max%28trialrun_consumer_lag_seconds%29&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">Storage lag, seconds</a></td><td><code>max(trialrun_consumer_lag_seconds)</code></td><td>under 1 s; target under 5 s</td></tr>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=sum%28rate%28trialrun_ingest_rejected_total%5B5m%5D%29%29%20or%20vector%280%29&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">Rejected events per second</a></td><td><code>sum(rate(trialrun_ingest_rejected_total[5m])) or vector(0)</code></td><td>0</td></tr>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=trialrun_stats_srm_p_value&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">SRM p-value per experiment</a></td><td><code>trialrun_stats_srm_p_value</code></td><td>e-7 below 0.001; the rest well above</td></tr>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=trialrun_stats_srm_detected%20%3D%3D%201&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">Experiments with SRM</a></td><td><code>trialrun_stats_srm_detected == 1</code></td><td>only experiment 7</td></tr>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=max%28trialrun_flag_config_version%29&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">Flag config version</a></td><td><code>max(trialrun_flag_config_version)</code></td><td>goes up with every flag change</td></tr>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=histogram_quantile%280.99%2C%20sum%20by%20%28le%29%20%28rate%28trialrun_flag_propagation_seconds_bucket%5B1h%5D%29%29%29&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">Propagation time p99, seconds</a></td><td><code>histogram_quantile(0.99, sum by (le) (rate(trialrun_flag_propagation_seconds_bucket[1h])))</code></td><td>about 0.5 s; target under 5 s</td></tr>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=histogram_quantile%280.99%2C%20sum%20by%20%28le%29%20%28rate%28trialrun_consumer_insert_seconds_bucket%5B5m%5D%29%29%29&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">ClickHouse insert time p99, seconds</a></td><td><code>histogram_quantile(0.99, sum by (le) (rate(trialrun_consumer_insert_seconds_bucket[5m])))</code></td><td>1–2 s per 10,000-row batch</td></tr>
+      <tr><td><a href="http://localhost:9090/graph?g0.expr=up&amp;g0.tab=0&amp;g0.range_input=1h" target="_blank" rel="noreferrer">Is every service up?</a></td><td><code>up</code></td><td>1 for each of the 6 jobs</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Every TrialRun metric name starts with <code>trialrun_</code>; type that into the box to list them all. The metrics are defined in <span class="path">services/ingest_api/app.py</span>, <span class="path">services/consumer/worker.py</span>, <span class="path">services/flag_service/store.py</span>, <span class="path">services/stats_service/main.py</span> and <span class="path">services/mgmt_api/app.py</span>; the list of what to read is <span class="path">deploy/prometheus/prometheus.yml</span>.</p>
+</section>
+
+<!-- ================================================================== 11 -->
+<section class="s" id="raw">
+  <div class="s-head"><span class="s-num">11</span><h2>Reading the raw data yourself</h2></div>
+  <p class="lede">The <a href="http://localhost:8080/live" target="_blank" rel="noreferrer">Live data page</a> shows all of this in the browser. To ask ClickHouse directly, run these from the project folder:</p>
+<pre><code><span class="c"># events per second over the last minute, by type</span>
+docker compose exec clickhouse clickhouse-client -u trialrun --password trialrun -d trialrun \
+  -q "SELECT type, round(sum(events)/60) AS per_second FROM live_rates
+      WHERE second > now() - 60 GROUP BY type"
+
+<span class="c"># distinct users: exactly 100,000</span>
+docker compose exec clickhouse clickhouse-client -u trialrun --password trialrun -d trialrun \
+  -q "SELECT uniqExact(user_id) FROM live_users"
+
+<span class="c"># the newest events</span>
+docker compose exec clickhouse clickhouse-client -u trialrun --password trialrun -d trialrun \
+  -q "SELECT ingest_time, user_id, type, name, variant, value, platform, country, sdk_version
+      FROM live_recent ORDER BY ingest_time DESC LIMIT 20" --format PrettyCompact
+
+<span class="c"># everything one user did in the last hour</span>
+docker compose exec clickhouse clickhouse-client -u trialrun --password trialrun -d trialrun \
+  -q "SELECT event_time, type, name, variant, value FROM events
+      WHERE user_id = 'u-42' AND event_time > now() - INTERVAL 1 HOUR
+      ORDER BY event_time" --format PrettyCompact</code></pre>
+</section>
+
+<!-- ================================================================== 12 -->
+<section class="s" id="tour">
+  <div class="s-head"><span class="s-num">12</span><h2>A 10-minute tour</h2></div>
+  <ol>
+    <li><b>Live data</b>: watch events arrive, then click a user to see their whole story.</li>
+    <li><b>Experiments → e-7</b>: the red SRM panel, with SDK 2.3.1 at the top of the breakdown.</li>
+    <li><b>Experiments → e-3</b>: stopped by the guardrail. The Audit log shows "system:stats-service" with the evidence.</li>
+    <li><b>Experiments → e-4</b>: a clear win. Compare the p-value with the Bayesian "probability better", and look at CUPED's "fewer users needed".</li>
+    <li><b>Experiments → e-9</b>: the bandit chart moves toward annual-first.</li>
+    <li><b>Flags → new-checkout → Kill</b>: Grafana's config version jumps and the Audit log shows your reason. Press Restore afterwards.</li>
+    <li><b>Switch to staging</b> (one flag) and then <b>dev</b> (empty). Create a flag in dev safely.</li>
+    <li><b>Simulations → A/A tests → Run</b>: about 5% with the fixed test, far more with naive peeking, at most 5% with the sequential test.</li>
+    <li><b>Audit log → Verify hash chain</b>.</li>
+    <li>Sign in as <code>viewer@acme.test</code> and try to kill a flag: you get 403. As <code>pay@acme.test</code>, you see only the payments team's flag.</li>
+  </ol>
+</section>
+
+<!-- ================================================================== 13 -->
+<section class="s" id="setup">
+  <div class="s-head"><span class="s-num">13</span><h2>Run TrialRun on a new computer</h2></div>
+  <p class="lede">The quickest setup runs the complete app, APIs, databases, message broker and demo traffic in Docker. You only need Node.js if you want to run the frontend in Vite's development server.</p>
+  <div class="cards">
+    <div class="card">
+      <h4>Prerequisites</h4>
+      <ul>
+        <li>Git.</li>
+        <li>Docker Engine or Docker Desktop with the Docker Compose v2 plugin (<code>docker compose</code>).</li>
+        <li>About 8 GB of available memory recommended; the containers have limits totaling roughly 3 GB.</li>
+        <li>For the local frontend option: Node.js 20 LTS and npm.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Get the project</h4>
+      <pre><code>git clone https://github.com/muneeb-u-rehman329/sre-project.git
+cd sre-project</code></pre>
+    </div>
+  </div>
+
+  <h3>Option A: run the whole project with Docker</h3>
+  <p>From the project directory, build the images and start the services. The first run downloads images and dependencies, so it can take a few minutes. Compose automatically runs initialization and demo seeding in dependency order; you do not need to run the seed script by hand.</p>
+  <pre><code>docker compose up -d --build
+docker compose ps -a</code></pre>
+  <p>On a fresh run, <code>init</code> creates the database schema and signing keys. Then <code>seed</code> creates the demo users, metrics, flags, 10 started experiments and 14 days of historical pre-period events. After seeding succeeds, <code>loadgen</code> continuously generates synthetic users, exposures and metric events (default 5,000 events/second); the consumer stores them, and the stats service refreshes experiment results about every 60 seconds. Let the stack run to collect current events and see the first refreshed results. Everything is generated demo data, not real user data.</p>
+  <p>Check that one-shot services completed successfully and the long-running services are up with <code>docker compose ps -a</code>. For startup and data flow logs, use <code>docker compose logs --tail=100 init seed loadgen consumer stats-service</code>; look for <code>seed complete</code>, accepted load-generator batches and stats computations. Open <a href="http://localhost:8080/" target="_blank" rel="noreferrer">http://localhost:8080</a>. Demo sign-in: <code>admin@acme.test</code> / <code>trialrun</code>. The stack also exposes Grafana at <a href="http://localhost:3001/" target="_blank" rel="noreferrer">localhost:3001</a>, Prometheus at <a href="http://localhost:9090/" target="_blank" rel="noreferrer">localhost:9090</a>, and API docs at <a href="http://localhost:8080/docs" target="_blank" rel="noreferrer">localhost:8080/docs</a>.</p>
+  <p>Stop the stack with <code>docker compose down</code>; this keeps persisted data, so it is available next time. To delete the databases, signing keys and all demo data and fully rebuild from scratch, run <code>docker compose down -v</code> first, then <code>docker compose up -d --build</code>. This permanently erases all Compose volumes.</p>
+  <div class="callout warn"><p><b>Demo only:</b> the compose file uses convenient demo credentials and is not configured for production deployment. Do not expose this stack publicly as-is.</p></div>
+
+  <h3>Option B: run the frontend locally, with backend services in Docker</h3>
+  <p>Start the Docker stack first; it provides the API and infrastructure (including the edge proxy on port 8080). In another terminal, run the React/Vite frontend:</p>
+  <pre><code>cd frontend
+npm ci
+npm run dev</code></pre>
+  <p>Open <a href="http://localhost:5173/" target="_blank" rel="noreferrer">http://localhost:5173</a>. Vite forwards <code>/api</code> requests to the Docker stack at <code>http://localhost:8080</code>. Press <code>Ctrl+C</code> in the frontend terminal to stop Vite; stop the Docker services separately with <code>docker compose down</code> from the project directory.</p>
+</section>
+
+<!-- ================================================================== 14 -->
+<section class="s" id="commands">
+  <div class="s-head"><span class="s-num">14</span><h2>Commands and settings</h2></div>
+<pre><code>docker compose up -d --build            <span class="c"># start everything (or apply code changes)</span>
+docker compose ps                       <span class="c"># what is running</span>
+docker compose logs -f stats-service    <span class="c"># watch a service (loadgen, consumer, mgmt-api …)</span>
+docker compose stop loadgen             <span class="c"># stop the simulated traffic (start again with: start)</span>
+docker compose down                     <span class="c"># stop everything, KEEP the data</span>
+docker compose down -v                  <span class="c"># stop everything and DELETE all data</span>
+
+LOADGEN_RATE=50000 LOADGEN_PROCS=4 docker compose up -d loadgen   <span class="c"># bigger load (needs more RAM)</span>
+
+.venv/bin/python -m pytest              <span class="c"># Python tests (no Docker needed)</span>
+cd sdk/javascript &amp;&amp; npm test           <span class="c"># JavaScript SDK tests</span></code></pre>
+  <p>This guide is <span class="path">PROJECT_GUIDE.html</span> in the project folder, served at <a href="http://localhost:8080/guide.html">localhost:8080/guide.html</a>. After editing it, run <code>docker compose up -d --build web</code>.</p>
+  <h3>Settings that differ from the design, and why</h3>
+  <ul>
+    <li><b>Event rate:</b> 5,000 events/s instead of 50,000, because the laptop has no RAM to spare.</li>
+    <li><b>Compute interval:</b> results every 60 s instead of every 5 minutes, so the demo moves. Set <code>TRIALRUN_COMPUTE_INTERVAL_S=300</code> for the design's value.</li>
+    <li><b>SRM injection:</b> a 10% drop instead of 3%, so it is detected quickly at this volume.</li>
+    <li><b>Grafana port:</b> 3001, because another program on this laptop uses 3000.</li>
+    <li><b>Memory:</b> every container has a memory cap, about 3 GB in total.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== 15 -->
+<section class="s" id="glossary">
+  <div class="s-head"><span class="s-num">15</span><h2>Words used on the screens</h2></div>
+  <dl class="glossary">
+    <dt>flag</dt><dd>an on/off (or multi-value) switch for a feature</dd>
+    <dt>environment</dt><dd>prod, staging or dev: separate copies of all settings</dd>
+    <dt>variant</dt><dd>one version in an experiment: control (old) or treatment (new)</dd>
+    <dt>exposure</dt><dd>the event "this user actually saw this variant"</dd>
+    <dt>metric event</dt><dd>something a user did: session, click, search, purchase, signup, error, page_load</dd>
+    <dt>bucket</dt><dd>a number from 0 to 9999 computed by hashing the user id. It decides who gets what, the same way in every SDK.</dd>
+    <dt>layer</dt><dd>a group of experiments that never share users</dd>
+    <dt>basis points</dt><dd>1/100 of a percent: 5000 bp = 50%</dd>
+    <dt>p-value</dt><dd>if there were no real difference, how surprising would this data be? Below 0.05 means the difference is probably real.</dd>
+    <dt>confidence interval</dt><dd>the range the true effect probably lies in</dd>
+    <dt>sequential test (mSPRT)</dt><dd>a test you may check at any time without inflating false alarms</dd>
+    <dt>peeking</dt><dd>checking a normal test repeatedly and stopping as soon as it looks good. This inflates false alarms.</dd>
+    <dt>CUPED</dt><dd>uses each user's behaviour from before the experiment to remove noise, so fewer users are needed</dd>
+    <dt>Holm / BH</dt><dd>corrections for testing many metrics at once</dd>
+    <dt>SRM</dt><dd>sample ratio mismatch: the groups are not the configured size. Something is broken, so results are hidden.</dd>
+    <dt>guardrail</dt><dd>a metric that must not get worse; it can stop an experiment automatically</dd>
+    <dt>bandit</dt><dd>an experiment that moves traffic toward the best variant while it runs</dd>
+    <dt>Bayesian view</dt><dd>the same result, expressed as "the probability treatment is better than control"</dd>
+    <dt>A/A test</dt><dd>both groups get the same thing, which proves the statistics do not invent effects</dd>
+    <dt>kill switch</dt><dd>turns a flag off everywhere within seconds</dd>
+    <dt>prod approver</dt><dd>the role needed to change production settings</dd>
+    <dt>audit chain</dt><dd>each audit row holds a fingerprint of the previous row, so any edit is detectable</dd>
+    <dt>duplicate event</dt><dd>an event sent twice; it is counted once</dd>
+    <dt>late event</dt><dd>an event that arrived over 48 hours late; it is not counted in results</dd>
+  </dl>
+</section>
+
+<footer>TrialRun project guide · source <span class="path">PROJECT_GUIDE.html</span> · served by the <code>web</code> container at /guide.html</footer>
+
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  // ------------------------------------------------------------ copy code paths
+  var toast = document.getElementById('toast'), toastTimer;
+  function say(text) {
+    toast.textContent = text; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+  }
+  function copy(el) {
+    var text = el.textContent.trim();
+    var ok = function () { el.classList.add('copied'); setTimeout(function () { el.classList.remove('copied'); }, 900); say('Copied ' + text + '. In VS Code: Ctrl+P, paste, Enter'); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { say(text); }); return; }
+    var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); ok(); } catch (_) { say(text); }
+    t.remove();
+  }
+  document.querySelectorAll('.path').forEach(function (el) { el.title = 'Click to copy'; el.setAttribute('role', 'button'); el.tabIndex = 0; });
+  document.addEventListener('click', function (e) { var el = e.target.closest('.path'); if (el) copy(el); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('path')) { e.preventDefault(); copy(e.target); }
+  });
+
+  // ------------------------------------------------------------ requirements: counts, filter, search
+  var table = document.getElementById('req-table');
+  var rows = Array.prototype.slice.call(table.querySelectorAll('tr[data-status]'));
+  var total = rows.length, count = { done: 0, part: 0, not: 0 };
+  rows.forEach(function (r) { count[r.dataset.status]++; });
+  document.getElementById('hs-total').textContent = total;
+  document.getElementById('hs-done').textContent = count.done;
+  document.getElementById('hs-part').textContent = count.part;
+  document.getElementById('hs-not').textContent = count.not;
+  ['done', 'part', 'not'].forEach(function (k) { document.getElementById('m-' + k).style.width = (100 * count[k] / total) + '%'; });
+  table.querySelectorAll('tbody').forEach(function (tb) {
+    var c = { done: 0, part: 0, not: 0 };
+    tb.querySelectorAll('tr[data-status]').forEach(function (r) { c[r.dataset.status]++; });
+    var parts = [c.done + ' done']; if (c.part) parts.push(c.part + ' partly'); if (c.not) parts.push(c.not + ' not built');
+    var gc = tb.querySelector('.gc'); if (gc) gc.textContent = parts.join(' · ');
+  });
+  var filter = 'all', query = '';
+  function apply() {
+    var shown = 0;
+    rows.forEach(function (r) {
+      var ok = (filter === 'all' || r.dataset.status === filter) && (!query || r.textContent.toLowerCase().indexOf(query) >= 0);
+      r.classList.toggle('hidden', !ok); if (ok) shown++;
+    });
+    table.querySelectorAll('tbody').forEach(function (tb) { tb.classList.toggle('hidden', !tb.querySelector('tr[data-status]:not(.hidden)')); });
+    document.getElementById('req-count').textContent = shown === total ? total + ' requirements' : shown + ' of ' + total + ' shown';
+  }
+  document.querySelectorAll('.chips button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.chips button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      filter = b.dataset.filter; apply();
+    });
+  });
+  document.getElementById('req-search').addEventListener('input', function (e) { query = e.target.value.trim().toLowerCase(); apply(); });
+  apply();
+
+  // ------------------------------------------------------------ contents: highlight the current section
+  var links = {};
+  document.querySelectorAll('nav.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var targets = Object.keys(links).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
+      var current = null;
+      targets.forEach(function (t) { if (visible[t.id] && !current) current = t.id; });
+      if (!current) return;
+      Object.keys(links).forEach(function (id) { links[id].classList.toggle('active', id === current); });
+    }, { rootMargin: '-10% 0px -75% 0px' });
+    targets.forEach(function (t) { io.observe(t); });
+  }
+
+  // ------------------------------------------------------------ "Right now in prod"
+  // Live numbers from the API the dashboard uses. This works when the page is opened from
+  // http://localhost:8080/guide.html in a browser that is signed in to the dashboard.
+  var statusEl = document.getElementById('live-status');
+  var body = document.getElementById('live-body');
+  var fmt = function (n) { return n === null || n === undefined ? '—' : Math.round(n).toLocaleString(); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  function message(html) { statusEl.textContent = ''; body.innerHTML = '<p style="margin:0">' + html + '</p>'; }
+  if (location.protocol === 'file:') {
+    message('You opened the file directly. Open <a href="http://localhost:8080/guide.html">localhost:8080/guide.html</a> to see live numbers here.');
+    return;
+  }
+  var token = localStorage.getItem('trialrun.token');
+  if (!token) {
+    message('<a href="/login" target="_blank" rel="noreferrer">Sign in to the dashboard</a> (admin@acme.test / trialrun), then reload this page to see live numbers here.');
+    return;
+  }
+  var STATUS_BADGE = { RUNNING: 'b-blue', STOPPED: 'b-gray', PAUSED: 'b-amber', DRAFT: 'b-gray', COMPLETED: 'b-green' };
+  function render(d) {
+    var r = d.rates.perSecond, p = d.population;
+    var tiles = [
+      ['Events per second', fmt(r.total), fmt(r.exposure) + ' exposures + ' + fmt(r.metric) + ' metric'],
+      ['Users active, last 5 min', fmt(p.activeLast5Min), 'had at least one visit'],
+      ['Users active, last hour', fmt(p.activeLastHour), 'of 100,000 simulated'],
+      ['Users seen in total', fmt(p.users), 'u-0 … u-99999'],
+      ['Events stored', fmt(p.eventsStored), 'in ClickHouse']
+    ].map(function (t) { return '<div class="tile"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="h">' + t[2] + '</div></div>'; }).join('');
+    var rowsHtml = d.experiments.map(function (e) {
+      var split = e.variants.map(function (v) { return esc(v.key) + ' <b>' + fmt(v.users) + '</b>'; }).join(' · ');
+      var badge = '<span class="badge ' + (STATUS_BADGE[e.status] || 'b-gray') + '">' + esc(e.status) + '</span>' + (e.srmOk === false ? ' <span class="badge b-red">SRM</span>' : '');
+      return '<tr><td><a href="/experiments/' + esc(e.id) + '" target="_blank" rel="noreferrer">' + esc(e.id) + ' ' + esc(e.key) + '</a></td><td>' + esc(e.layer) + '</td><td>' + badge + '</td><td>' + split + '</td><td class="num">' + fmt(e.users) + '</td></tr>';
+    }).join('');
+    body.innerHTML = '<div class="tiles">' + tiles + '</div><h4>Users in each experiment</h4><div class="tw"><table><thead><tr><th>Experiment</th><th>Layer</th><th>Status</th><th>Users per variant</th><th class="num">Users</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div><p style="margin:8px 0 0;font-size:13px;color:var(--muted)">More on the <a href="/live" target="_blank" rel="noreferrer">Live data page</a>.</p>';
+    statusEl.innerHTML = '<span class="dot"></span>updated ' + new Date(d.nowMs).toLocaleTimeString() + ', every 5 s';
+  }
+  function tick() {
+    fetch('/api/live/summary?environment=prod', { headers: { Authorization: 'Bearer ' + token, Accept: 'application/json' } })
+      .then(function (res) {
+        if (res.status === 401) { message('Your dashboard sign-in has expired. <a href="/login" target="_blank" rel="noreferrer">Sign in again</a>, then reload this page.'); return null; }
+        return res.json().then(function (d) { if (!res.ok) throw new Error((d && d.error) || ('HTTP ' + res.status)); return d; });
+      })
+      .then(function (d) { if (d) { render(d); setTimeout(tick, 5000); } })
+      .catch(function (err) { statusEl.textContent = 'Could not load live numbers: ' + err.message + '. Retrying…'; setTimeout(tick, 10000); });
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

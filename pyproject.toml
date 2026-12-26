@@ -1,0 +1,18 @@
+[project]
+name = "trialrun"
+version = "1.0.0"
+description = "TrialRun: experimentation and feature management platform"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "sdk/python"]
+testpaths = ["tests"]
+markers = [
+  "slow: long-running simulation tests",
+  "postgres: needs a real PostgreSQL (embedded via pgserver)",
+  "clickhouse: needs ClickHouse (embedded via chdb)",
+]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110

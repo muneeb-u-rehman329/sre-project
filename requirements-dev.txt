@@ -1,0 +1,10 @@
+-r requirements.txt
+pytest
+hypothesis
+scipy
+statsmodels
+fakeredis
+chdb
+pgserver
+mmh3
+locust

@@ -1,0 +1,17 @@
+# Runtime dependencies of the Python services (one image for all of them).
+# Pinned to the versions the test suite runs against.
+fastapi==0.168.0
+starlette==1.10.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
+cryptography==51.0.1
+redis==8.2.0
+orjson==3.13.0
+clickhouse-connect==1.14.0
+confluent-kafka==2.16.2
+prometheus-client==0.26.0
+pyjwt==2.15.1
+numpy==2.5.5
+httpx==0.29.0

@@ -1,0 +1,11 @@
+.venv
+**/__pycache__
+**/node_modules
+frontend/dist
+.pgdata
+.chdata
+.local
+secrets
+.git
+tests
+docs

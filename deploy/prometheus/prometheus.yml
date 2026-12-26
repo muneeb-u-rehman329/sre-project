@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # dns_sd finds every replica, e.g. after `docker compose up --scale ingest-api=3`.
+  - job_name: mgmt-api
+    dns_sd_configs: [{names: [mgmt-api], type: A, port: 8000}]
+  - job_name: flag-service
+    dns_sd_configs: [{names: [flag-service], type: A, port: 8000}]
+  - job_name: ingest-api
+    dns_sd_configs: [{names: [ingest-api], type: A, port: 8000}]
+  - job_name: consumer
+    dns_sd_configs: [{names: [consumer], type: A, port: 9100}]
+  - job_name: stats-service
+    dns_sd_configs: [{names: [stats-service], type: A, port: 9101}]
+  - job_name: clickhouse
+    static_configs: [{targets: ["clickhouse:9363"]}]

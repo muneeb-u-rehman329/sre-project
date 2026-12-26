@@ -1,0 +1,11 @@
+{
+  "name": "@trialrun/sdk",
+  "version": "2.4.0",
+  "description": "TrialRun feature-flag and experimentation SDK for browsers and Node.js",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "engines": { "node": ">=18.17" },
+  "scripts": { "test": "node --test test/" },
+  "license": "MIT"
+}
